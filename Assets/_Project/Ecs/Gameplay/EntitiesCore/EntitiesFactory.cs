@@ -84,7 +84,7 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
                 .AddTeam(new ReactiveVariable<Teams>(team))
                 //move
                 .AddMoveDirection(new ReactiveVariable<Vector3>(direction))
-                .AddMoveSpeed(new ReactiveVariable<float>(50))
+                .AddMoveSpeed(new ReactiveVariable<float>(20))
                 .AddIsMoving()
                 .AddRotationDirection(new ReactiveVariable<Vector3>(direction))
                 .AddRotationSpeed(new ReactiveVariable<float>(9999))
