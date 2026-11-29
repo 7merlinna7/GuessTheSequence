@@ -1,6 +1,7 @@
 ﻿using Assets._Project.Ecs.Gameplay.EntitiesCore;
 using Assets._Project.Ecs.Gameplay.Features.AI;
 using Assets._Project.Ecs.Gameplay.Features.TeamsFeature;
+using System;
 using UnityEngine;
 
 namespace Assets._Project.Ecs.Gameplay.Features.Player
@@ -15,6 +16,29 @@ namespace Assets._Project.Ecs.Gameplay.Features.Player
         {
             _entitiesFactory = entitiesFactory;
             _brainsFactory = brainsFactory;
+        }
+
+        public void CreateAbilityBy(string abilityId,Vector3 position)
+        {
+            switch (abilityId)
+            {
+                case "Bomb":
+                    CreateBobm(position);
+                    break;
+
+                case "DamageArea":
+                    CreateDamageArea(position);
+                    break;
+
+                case "Turret":
+                    CreateShootingTower(position);
+                break;
+                case "None":
+                    break;
+
+                default:
+                    throw new ArgumentException();
+            }
         }
 
         public void CreateExplotionAttack (Vector3 position)

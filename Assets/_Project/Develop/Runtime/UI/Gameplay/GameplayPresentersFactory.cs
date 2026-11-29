@@ -2,13 +2,17 @@
 using Assets._Project.Develop.Runtime.Configs.Gameplay.Buttons;
 using Assets._Project.Develop.Runtime.Configs.Meta.Wallet;
 using Assets._Project.Develop.Runtime.Infrastructure.DI;
+using Assets._Project.Develop.Runtime.Meta.Features.Wallet;
 using Assets._Project.Develop.Runtime.UI.CommonViews;
+using Assets._Project.Develop.Runtime.UI.CommonViews.Wallet;
 using Assets._Project.Develop.Runtime.UI.Core;
 using Assets._Project.Develop.Runtime.UI.Gameplay.AbilitiesShop;
 using Assets._Project.Develop.Runtime.UI.Gameplay.HealthDisplay;
 using Assets._Project.Develop.Runtime.UI.Gameplay.ResultPopups;
 using Assets._Project.Develop.Runtime.UI.Gameplay.Stages;
+using Assets._Project.Develop.Runtime.Utilites.ConfigsManagment;
 using Assets._Project.Develop.Runtime.Utilites.CoroutinesManagment;
+using Assets._Project.Develop.Runtime.Utilities.Reactive;
 using Assets._Project.Develop.Runtime.Utilities.SceneManagment;
 using Assets._Project.Ecs.Gameplay.EntitiesCore;
 using Assets._Project.Ecs.Gameplay.Features.StagesFeature;
@@ -24,12 +28,37 @@ namespace Assets._Project.Develop.Runtime.UI.Gameplay
             _container = container;
         }
 
+        public WalletPresenter CreateWalletPresenter()
+        {
+            GameplayUIRoot uiRoot = _container.Resolve<GameplayUIRoot>();
+            IconTextView walletView = _container.Resolve<ViewsFactory>().Create<IconTextView>(ViewIDs.CurrencyView, uiRoot.HUDLayer);
+
+            return new WalletPresenter(
+                _container.Resolve<ProjectPresentersFactory>(),
+                walletView,
+                _container.Resolve<WalletService>());
+        }
+
+        public AbilitiesShopMenuePanelPresenter CreateAbilitiesShopMenuePanelPresenter(ReactiveVariable<string> currentAbility)
+        {
+            GameplayUIRoot uiRoot = _container.Resolve<GameplayUIRoot>();
+            return new AbilitiesShopMenuePanelPresenter(
+                this,
+                _container.Resolve<ViewsFactory>().Create<AbilitiesShopMenuePanelView>(ViewIDs.AbilitiesShopMenuePanelView,uiRoot.HUDLayer),
+                _container.Resolve<ConfigsProviderService>().GetConfig<ActiveAbilitiesConfigsContainer>(),
+                currentAbility);
+        }
+
         public AbilitySelectButtonPresenter CreateAbilitySelectButtonPresenter(
             AbilitySelectButtonView view,
-            ActiveAbilityConfig config,
-            CurrencyIconsConfig currencyIconsConfig,
-            AbilitySelectButtonConfig buttonConfig)
-            => new AbilitySelectButtonPresenter(view,config,currencyIconsConfig,buttonConfig);
+            ActiveAbilityConfig config)
+        { 
+            return new AbilitySelectButtonPresenter(
+                view,
+                config,
+                _container.Resolve<ConfigsProviderService>().GetConfig<CurrencyIconsConfig>(),
+                _container.Resolve<ConfigsProviderService>().GetConfig<AbilitySelectButtonConfig>());
+        }
 
         public EntitiesHealthDisplayPresenter CreateEntitiesHealthDisplayPresenter(EntitiesHealthDisplay view)
         {

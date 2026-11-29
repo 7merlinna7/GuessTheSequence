@@ -1,9 +1,6 @@
 ﻿using Assets._Project.Develop.Runtime.Configs.Gameplay.Abilities;
-using Assets._Project.Develop.Runtime.Configs.Gameplay.Buttons;
-using Assets._Project.Develop.Runtime.Configs.Meta.Wallet;
 using Assets._Project.Develop.Runtime.UI.Core;
 using Assets._Project.Develop.Runtime.Utilities.Reactive;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,39 +11,40 @@ namespace Assets._Project.Develop.Runtime.UI.Gameplay.AbilitiesShop
         private readonly GameplayPresentersFactory _presentersFactory;
 
         private AbilitiesShopMenuePanelView _view;
-
-        private CurrencyIconsConfig _currencyIconsConfig;
-        private AbilitySelectButtonConfig _buttonConfig;
         private ActiveAbilitiesConfigsContainer _abilitiesConfigs;
 
-        private List<AbilitySelectButtonPresenter> _buttonPresenters;
+        private List<AbilitySelectButtonPresenter> _buttonPresenters = new();
 
         private ReactiveVariable<string> _abilityID;
+
+        private string _abilityNotSelectedID = "None";
 
         public AbilitiesShopMenuePanelPresenter(
             GameplayPresentersFactory presentersFactory,
             AbilitiesShopMenuePanelView view,
-            CurrencyIconsConfig currencyIconsConfig,
-            AbilitySelectButtonConfig buttonConfig,
-            ActiveAbilitiesConfigsContainer abilitiesConfigs)
+            ActiveAbilitiesConfigsContainer abilitiesConfigs,
+            ReactiveVariable<string> currentAbility)
         {
             _presentersFactory = presentersFactory;
             _view = view;
-            _currencyIconsConfig = currencyIconsConfig;
-            _buttonConfig = buttonConfig;
             _abilitiesConfigs = abilitiesConfigs;
+            _abilityID = currentAbility;
         }
 
         public void Initialize()
         {
             CreateButtonsPresenters();
-
-
+            _abilityID.Value = _abilityNotSelectedID;
         }
 
         public void Dispose()
         {
-            throw new System.NotImplementedException();
+            foreach (AbilitySelectButtonPresenter presenter in _buttonPresenters)
+                presenter.OnClick -= AnyButtonClicked;
+
+            _buttonPresenters.Clear();
+
+            GameObject.Destroy(_view.gameObject);
         }
 
         private void AnyButtonClicked(string abilityID)
@@ -57,20 +55,28 @@ namespace Assets._Project.Develop.Runtime.UI.Gameplay.AbilitiesShop
                     presenter.UnpressButton();
             }
 
-            _abilityID.Value = abilityID;
+
+            if (abilityID.Equals(_abilityID.Value))
+                _abilityID.Value = _abilityNotSelectedID;
+            else
+                _abilityID.Value = abilityID;
         }
 
         private void CreateButtonsPresenters()
         {
-            for (int i = 0; i < _abilitiesConfigs.AbilityConfigs.Count - 1; i++)
+            for (int i = 0; i < _abilitiesConfigs.AbilityConfigs.Count; i++)
             {
                 AbilitySelectButtonView view = _view.AbilitiesList[i];
                 ActiveAbilityConfig config = _abilitiesConfigs.AbilityConfigs[i];
 
                 AbilitySelectButtonPresenter presenter = _presentersFactory.CreateAbilitySelectButtonPresenter(
-                    view, config, _currencyIconsConfig, _buttonConfig);
+                    view, config);
 
                 _buttonPresenters.Add(presenter);
+
+                presenter.OnClick += AnyButtonClicked;
+
+                presenter.Initialize();
             }
         }
     }

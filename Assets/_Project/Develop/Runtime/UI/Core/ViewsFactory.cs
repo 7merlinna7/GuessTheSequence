@@ -19,7 +19,8 @@ namespace Assets._Project.Develop.Runtime.UI.Core
             {ViewIDs.WinPopup,"UI/Gameplay/WinPopup"},
             {ViewIDs.DefeatPopup,"UI/Gameplay/DefeatPopup"},
             {ViewIDs.SimpleHealthBar,"UI/Gameplay/HealthBars/SimpleHealthBar"},
-            {ViewIDs.TowerHealthBar,"UI/Gameplay/HealthBars/TowerHealthBar"}
+            {ViewIDs.TowerHealthBar,"UI/Gameplay/HealthBars/TowerHealthBar"},
+            {ViewIDs.AbilitiesShopMenuePanelView,"UI/Gameplay/AbilitiesShopMenue"}
         };
         public ViewsFactory(ResourcesAssetsLoader resourcesAssetsLoader)
         {

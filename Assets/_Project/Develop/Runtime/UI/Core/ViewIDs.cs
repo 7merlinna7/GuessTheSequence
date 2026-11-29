@@ -11,6 +11,6 @@
         public const string DefeatPopup = nameof(DefeatPopup);
         public const string SimpleHealthBar = nameof(SimpleHealthBar);
         public const string TowerHealthBar = nameof(TowerHealthBar);
-
+        public const string AbilitiesShopMenuePanelView = nameof(AbilitiesShopMenuePanelView);
     }
 }

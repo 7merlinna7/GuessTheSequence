@@ -1,6 +1,8 @@
-﻿using Assets._Project.Develop.Runtime.Configs.Gameplay.Levels;
+﻿using Assets._Project.Develop.Runtime.Configs.Gameplay.Abilities;
+using Assets._Project.Develop.Runtime.Configs.Gameplay.Levels;
 using Assets._Project.Develop.Runtime.Configs.Meta.Wallet;
 using Assets._Project.Develop.Runtime.Infrastructure.DI;
+using Assets._Project.Develop.Runtime.Meta.Features;
 using Assets._Project.Develop.Runtime.Meta.Features.PlayerStatistics;
 using Assets._Project.Develop.Runtime.Meta.Features.Wallet;
 using Assets._Project.Develop.Runtime.UI;
@@ -51,12 +53,18 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Infrastructure
 
             container.RegisterAsSingle(CreatePlayerAbilitiesFactory);
             container.RegisterAsSingle(CreatePlayerUpgradesFactory);
+            container.RegisterAsSingle(CreatePurchaseAbilitiesChecker);
 
             //ui
             container.RegisterAsSingle(CreateGameplayUIRoot).NonLazy();
             container.RegisterAsSingle(CreateGameplayScreenPresenter).NonLazy();
             container.RegisterAsSingle(CreateGameplayPresentersFactory);
             container.RegisterAsSingle(CreateGameplayPopupService);
+        }
+
+        private static PurchaseAbilitiesChecker CreatePurchaseAbilitiesChecker(DIContainer c)
+        {
+            return new PurchaseAbilitiesChecker(c.Resolve<WalletService>(), c.Resolve<ConfigsProviderService>().GetConfig<ActiveAbilitiesConfigsContainer>());
         }
 
         private static PlayerUpgradesFactory CreatePlayerUpgradesFactory(DIContainer c)

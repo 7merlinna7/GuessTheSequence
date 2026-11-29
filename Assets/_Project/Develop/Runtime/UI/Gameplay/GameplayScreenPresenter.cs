@@ -1,4 +1,5 @@
-﻿using Assets._Project.Develop.Runtime.UI.Core;
+﻿using Assets._Project.Develop.Runtime.UI.CommonViews.Wallet;
+using Assets._Project.Develop.Runtime.UI.Core;
 using Assets._Project.Develop.Runtime.UI.Gameplay.HealthDisplay;
 using Assets._Project.Develop.Runtime.UI.Gameplay.Stages;
 using System.Collections.Generic;
@@ -24,6 +25,7 @@ namespace Assets._Project.Develop.Runtime.UI.Gameplay
         {
             CreateStageNumber();
             CreateEntitiesHealthDisplay();
+            CreateWallet();
 
             foreach (IPresenter presenter in _childPresenters)
                 presenter.Initialize();
@@ -40,6 +42,13 @@ namespace Assets._Project.Develop.Runtime.UI.Gameplay
         public void LateUpdate()
         {
             _entitiesHealthDisplayPresenter.LateUpdate();
+        }
+
+        private void CreateWallet()
+        {
+            WalletPresenter walletPresenter = _presentersFactory.CreateWalletPresenter();
+
+            _childPresenters.Add(walletPresenter);
         }
 
         private void CreateStageNumber()

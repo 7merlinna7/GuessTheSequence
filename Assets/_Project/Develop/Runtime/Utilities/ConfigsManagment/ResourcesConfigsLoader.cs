@@ -1,3 +1,4 @@
+using Assets._Project.Develop.Runtime.Configs.Gameplay.Abilities;
 using Assets._Project.Develop.Runtime.Configs.Gameplay.Buttons;
 using Assets._Project.Develop.Runtime.Configs.Gameplay.Levels;
 using Assets._Project.Develop.Runtime.Configs.Meta.PlayerStatistics;
@@ -20,7 +21,8 @@ namespace Assets._Project.Develop.Runtime.Utilites.ConfigsManagment
             { typeof(WalletSettingsConfig),"Configs/WalletSettingsConfig"},
             { typeof(PlayerStatisticsStartConfig),"Configs/PlayerStatisticsStartConfig"},
             { typeof(CurrencyIconsConfig),"Configs/CurrencyIconsConfig"},
-            { typeof(AbilitySelectButtonConfig),"Configs/Gameplay/UI/AbilitySelectButtonConfig"}
+            { typeof(AbilitySelectButtonConfig),"Configs/Gameplay/UI/AbilitySelectButtonConfig"},
+            { typeof(ActiveAbilitiesConfigsContainer),"Configs/Abilities/ActiveAbilities/ActiveAbilitiesConfigsContainer"}
         };
 
         public ResourcesConfigsLoader(ResourcesAssetsLoader resources)

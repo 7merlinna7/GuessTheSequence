@@ -415,10 +415,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3efb5397e479173448763d4a4f5118eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  AbilityPriceText: {fileID: 1489093427727056516}
-  AbilityIcon: {fileID: 8170599655863256037}
-  CurrencyIcon: {fileID: 7295877631352942737}
-  ButtonIcon: {fileID: 7776244746020597899}
+  _abilityPriceText: {fileID: 1489093427727056516}
+  _abilityIcon: {fileID: 8170599655863256037}
+  _currencyIcon: {fileID: 7295877631352942737}
+  _buttonIcon: {fileID: 7776244746020597899}
 --- !u!114 &5129366272911681822
 MonoBehaviour:
   m_ObjectHideFlags: 0

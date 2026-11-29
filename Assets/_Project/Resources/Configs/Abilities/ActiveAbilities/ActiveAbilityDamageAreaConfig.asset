@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66b5ec24bfe3d3146ac0f9629eca929a, type: 3}
   m_Name: ActiveAbilityDamageAreaConfig
   m_EditorClassIdentifier: 
-  <ID>k__BackingField: DamageArea1
+  <ID>k__BackingField: DamageArea
   <Name>k__BackingField: DamageArea
   <Description>k__BackingField: Create damage area
   <Icon>k__BackingField: {fileID: 21300064, guid: 1eaee135ce037439d925cee5e41ce026,

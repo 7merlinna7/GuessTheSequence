@@ -9,8 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c834c3d92e55834e87ee644c7654b4a, type: 3}
-  m_Name: AbilitiesConfigsContainer
+  m_Script: {fileID: 11500000, guid: 5b80f466f9e4e084ebc43680f3a138fe, type: 3}
+  m_Name: ActiveAbilitiesConfigsContainer
   m_EditorClassIdentifier: 
   AbilityConfigs:
   - {fileID: 11400000, guid: 6c2b0e12d3296dd409a5c74ce643b9f1, type: 2}

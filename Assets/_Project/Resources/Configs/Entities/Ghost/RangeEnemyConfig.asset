@@ -19,7 +19,7 @@ MonoBehaviour:
   <DeathProcessTime>k__BackingField: 0
   <SpawnProcessTime>k__BackingField: 1
   <InstantAttackDamage>k__BackingField: 10
-  <AttackRange>k__BackingField: 3
+  <AttackRange>k__BackingField: 4
   <AttackDelayTime>k__BackingField: 1
   <AttackProcessInitialTime>k__BackingField: 2
   <AttackCooldownInitialTime>k__BackingField: 1

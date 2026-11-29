@@ -90,11 +90,11 @@ namespace Assets._Project.Ecs.Gameplay.States
             StageProviderService stageProviderService = _container.Resolve<StageProviderService>();
             PlayerGameplayRayShooter rayShooter = _container.Resolve<PlayerGameplayRayShooter>();
             PlayerInput playerInput = _container.Resolve<PlayerInput>();
-            PurchaseChecker purchaseChecker = _container.Resolve<PurchaseChecker>();
+            PurchaseAbilitiesChecker purchaseChecker = _container.Resolve<PurchaseAbilitiesChecker>();
             PlayerGameplayAbilitiesFactory abilitiesFactory = _container.Resolve<PlayerGameplayAbilitiesFactory>();
 
             PlayerAttackState playerAttackState = new PlayerAttackState(abilitiesFactory, rayShooter, playerInput);
-            PlayerPreperationState playerPreperationState = new PlayerPreperationState(abilitiesFactory, rayShooter, playerInput,purchaseChecker);
+            PlayerPreperationState playerPreperationState = new PlayerPreperationState(abilitiesFactory, rayShooter, playerInput,purchaseChecker,_container.Resolve<GameplayPresentersFactory>());
 
             FuncCondition preperationToProcessStateCondition = new FuncCondition(() => Input.GetKeyDown(KeyCode.Space));
 
