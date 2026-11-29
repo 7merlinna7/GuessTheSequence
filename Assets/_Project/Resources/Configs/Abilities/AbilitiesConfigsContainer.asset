@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c834c3d92e55834e87ee644c7654b4a, type: 3}
   m_Name: AbilitiesConfigsContainer
   m_EditorClassIdentifier: 
-  AbilityConfigs: []
+  AbilityConfigs:
+  - {fileID: 11400000, guid: 7efbb564d2e88db48ba0fe9373bf9636, type: 2}

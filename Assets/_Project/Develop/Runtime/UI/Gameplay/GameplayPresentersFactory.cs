@@ -1,6 +1,10 @@
-﻿using Assets._Project.Develop.Runtime.Infrastructure.DI;
+﻿using Assets._Project.Develop.Runtime.Configs.Gameplay.Abilities;
+using Assets._Project.Develop.Runtime.Configs.Gameplay.Buttons;
+using Assets._Project.Develop.Runtime.Configs.Meta.Wallet;
+using Assets._Project.Develop.Runtime.Infrastructure.DI;
 using Assets._Project.Develop.Runtime.UI.CommonViews;
 using Assets._Project.Develop.Runtime.UI.Core;
+using Assets._Project.Develop.Runtime.UI.Gameplay.AbilitiesShop;
 using Assets._Project.Develop.Runtime.UI.Gameplay.HealthDisplay;
 using Assets._Project.Develop.Runtime.UI.Gameplay.ResultPopups;
 using Assets._Project.Develop.Runtime.UI.Gameplay.Stages;
@@ -19,6 +23,13 @@ namespace Assets._Project.Develop.Runtime.UI.Gameplay
         {
             _container = container;
         }
+
+        public AbilitySelectButtonPresenter CreateAbilitySelectButtonPresenter(
+            AbilitySelectButtonView view,
+            ActiveAbilityConfig config,
+            CurrencyIconsConfig currencyIconsConfig,
+            AbilitySelectButtonConfig buttonConfig)
+            => new AbilitySelectButtonPresenter(view,config,currencyIconsConfig,buttonConfig);
 
         public EntitiesHealthDisplayPresenter CreateEntitiesHealthDisplayPresenter(EntitiesHealthDisplay view)
         {
