@@ -43,7 +43,8 @@ namespace Assets._Project.Ecs.Gameplay.States
             base.Enter();
 
             _playerStatisticsService.AddWin();
-            _wallet.Add(CurrencyTypes.Gold, _walletSettingsConfig.WalletBalanceWinUpdate);
+            _wallet.Add(CurrencyTypes.Gold, _walletSettingsConfig.WalletGoldWinUpdate);
+            _wallet.Add(CurrencyTypes.Diamonds, _walletSettingsConfig.WalletDiamondsWinUpdate);
 
             _coroutinesPerformer.StartPerform(_playerDataProvider.SaveAcync());
 

@@ -56,12 +56,13 @@ namespace Assets._Project.Develop.Runtime.UI
                 view);
         }
 
-        public WalletPresenter CreateWalletPresenter(IconTextView walletView)
+        public WalletPresenter CreateWalletPresenter(IconTextListView view)
         {
             return new WalletPresenter(
                 this,
-                walletView,
-                _container.Resolve<WalletService>());
+                _container.Resolve<ViewsFactory>(),
+                _container.Resolve<WalletService>(),
+                view);
         }
 
         public ConfirmPopupPresenter CreateConfirmPopupPresenter(ConfirmPopupView view)

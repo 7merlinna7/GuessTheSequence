@@ -12,6 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d4ab760fd9003d4fada0bf786b17e3c, type: 3}
   m_Name: StartWalletConfig
   m_EditorClassIdentifier: 
-  <WalletBalance>k__BackingField: 200
-  <WinsCount>k__BackingField: 0
-  <DefeatsCount>k__BackingField: 0
+  <WalletGoldBalance>k__BackingField: 100
+  <WalletDiamondsBalance>k__BackingField: 5

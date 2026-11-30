@@ -13,7 +13,7 @@ namespace Assets._Project.Develop.Runtime.UI.MainMenue
         public event Action PlayButtonClicked;
 
         [field: SerializeField] public TextTextListView StatisticView { get; private set; }
-        [field: SerializeField] public IconTextView WalletView { get; private set; }
+        [field: SerializeField] public IconTextListView WalletView { get; private set; }
 
         [SerializeField] private Button _resetStatisticsButton;
         [SerializeField] private Button _playButton;

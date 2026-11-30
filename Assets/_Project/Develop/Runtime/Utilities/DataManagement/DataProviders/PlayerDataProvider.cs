@@ -2,10 +2,7 @@
 using Assets._Project.Develop.Runtime.Configs.Meta.Wallet;
 using Assets._Project.Develop.Runtime.Meta.Features.Wallet;
 using Assets._Project.Develop.Runtime.Utilites.ConfigsManagment;
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace Assets._Project.Develop.Runtime.Utilities.DataManagement.DataProviders
 {
@@ -36,7 +33,8 @@ namespace Assets._Project.Develop.Runtime.Utilities.DataManagement.DataProviders
             Dictionary<CurrencyTypes, int> walletData = new();
 
             StartWalletConfig walletConfig = _configsProviderService.GetConfig<StartWalletConfig>();
-            walletData.Add(CurrencyTypes.Gold,walletConfig.WalletBalance);
+            walletData.Add(CurrencyTypes.Gold,walletConfig.WalletGoldBalance);
+            walletData.Add(CurrencyTypes.Diamonds,walletConfig.WalletDiamondsBalance);
 
             return walletData;
         }

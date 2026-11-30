@@ -12,5 +12,6 @@
         public const string SimpleHealthBar = nameof(SimpleHealthBar);
         public const string TowerHealthBar = nameof(TowerHealthBar);
         public const string AbilitiesShopMenuePanelView = nameof(AbilitiesShopMenuePanelView);
+        public const string WalletView = nameof(WalletView);
     }
 }

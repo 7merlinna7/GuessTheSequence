@@ -31,12 +31,13 @@ namespace Assets._Project.Develop.Runtime.UI.Gameplay
         public WalletPresenter CreateWalletPresenter()
         {
             GameplayUIRoot uiRoot = _container.Resolve<GameplayUIRoot>();
-            IconTextView walletView = _container.Resolve<ViewsFactory>().Create<IconTextView>(ViewIDs.CurrencyView, uiRoot.HUDLayer);
+            IconTextListView walletView = _container.Resolve<ViewsFactory>().Create<IconTextListView>(ViewIDs.WalletView, uiRoot.HUDLayer);
 
             return new WalletPresenter(
                 _container.Resolve<ProjectPresentersFactory>(),
-                walletView,
-                _container.Resolve<WalletService>());
+                _container.Resolve<ViewsFactory>(),
+                _container.Resolve<WalletService>(),
+                walletView);
         }
 
         public AbilitiesShopMenuePanelPresenter CreateAbilitiesShopMenuePanelPresenter(ReactiveVariable<string> currentAbility)
