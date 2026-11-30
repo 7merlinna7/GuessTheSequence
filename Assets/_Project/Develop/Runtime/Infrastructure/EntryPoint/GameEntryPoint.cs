@@ -34,6 +34,7 @@ namespace Assets._Project.Develop.Runtime.Infrastructure.EntryPoint
             ILoadingScreen loadingScreen = container.Resolve<ILoadingScreen>();
             SceneSwitcherService sceneSwitcherService = container.Resolve<SceneSwitcherService>();
             PlayerDataProvider playerDataProvider = container.Resolve<PlayerDataProvider>();
+            ICoroutinesPerformer coroutinesPerformer = container.Resolve<ICoroutinesPerformer>();
 
             loadingScreen.Show();
 
@@ -44,9 +45,12 @@ namespace Assets._Project.Develop.Runtime.Infrastructure.EntryPoint
             yield return playerDataProvider.ExistsAcync(result => isPlayerDataSaveExists = result);
 
             if (isPlayerDataSaveExists)
-               yield return playerDataProvider.LoadAcync();
+                yield return playerDataProvider.LoadAcync();
             else
+            {
                 playerDataProvider.Reset();
+                coroutinesPerformer.StartPerform(playerDataProvider.SaveAcync());
+            }
 
                 yield return new WaitForSeconds(1f);
 

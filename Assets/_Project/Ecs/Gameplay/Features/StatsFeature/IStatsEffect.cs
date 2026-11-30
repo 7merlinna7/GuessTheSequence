@@ -4,6 +4,6 @@ namespace Assets._Project.Ecs.Gameplay.Features.StatsFeature
 {
     public interface IStatsEffect
     {
-        void ApplyTo(Dictionary<StatTypes, float> stats);
+        void ApplyTo(Dictionary<AbilityTypes, float> stats);
     }
 }

@@ -2,6 +2,8 @@
 using Assets._Project.Develop.Runtime.Configs.Meta.Wallet;
 using Assets._Project.Develop.Runtime.Meta.Features.Wallet;
 using Assets._Project.Develop.Runtime.Utilites.ConfigsManagment;
+using Assets._Project.Ecs.Gameplay.Features.StatsFeature;
+using System;
 using System.Collections.Generic;
 
 namespace Assets._Project.Develop.Runtime.Utilities.DataManagement.DataProviders
@@ -24,8 +26,19 @@ namespace Assets._Project.Develop.Runtime.Utilities.DataManagement.DataProviders
             {
                 WalletData = InitWalletData(),
                 WinsCountData = playerStatisticsConfig.WinsCount,
-                DefeatCountData = playerStatisticsConfig.DefeatsCount
+                DefeatCountData = playerStatisticsConfig.DefeatsCount,
+                AbilitiesUpgradeLevel = InitAbilityUpgradesLevels()
             };
+        }
+
+        private Dictionary<AbilityTypes,int> InitAbilityUpgradesLevels()
+        {
+            Dictionary<AbilityTypes, int> abilityUpgradesLevels = new();
+
+            foreach (AbilityTypes type in Enum.GetValues(typeof(AbilityTypes)))
+                abilityUpgradesLevels.Add(type, 0);
+
+            return abilityUpgradesLevels;
         }
 
         private Dictionary<CurrencyTypes, int> InitWalletData()

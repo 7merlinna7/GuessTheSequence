@@ -5,12 +5,12 @@ namespace Assets._Project.Ecs.Gameplay.Features.StatsFeature
 {
     public class BaseStats : IEntityComponent
     {
-        public Dictionary<StatTypes, float> Value;
+        public Dictionary<AbilityTypes, float> Value;
     }
 
     public class ModifiedStats : IEntityComponent
     {
-        public Dictionary<StatTypes, float> Value;
+        public Dictionary<AbilityTypes, float> Value;
     }
 
     public class StatEffects : IEntityComponent

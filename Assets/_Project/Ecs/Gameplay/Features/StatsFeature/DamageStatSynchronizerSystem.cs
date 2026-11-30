@@ -8,7 +8,7 @@ namespace Assets._Project.Ecs.Gameplay.Features.StatsFeature
     public class DamageStatSynchronizerSystem : IInitializableSystem, IUpdatableSystem
     {
         private ReactiveVariable<float> _attackDamage;
-        private Dictionary<StatTypes, float> _modifiedStats;
+        private Dictionary<AbilityTypes, float> _modifiedStats;
 
         public void OnInit(Entity entity)
         {
@@ -18,7 +18,7 @@ namespace Assets._Project.Ecs.Gameplay.Features.StatsFeature
 
         public void OnUpdate(float deltaTime)
         {
-            float tempValue = _modifiedStats[StatTypes.Damage];
+            float tempValue = _modifiedStats[AbilityTypes.Damage];
 
             if(tempValue < 0)
                 tempValue = 0;

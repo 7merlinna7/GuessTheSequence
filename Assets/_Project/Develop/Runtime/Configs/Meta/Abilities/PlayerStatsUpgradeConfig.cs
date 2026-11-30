@@ -12,14 +12,14 @@ namespace Assets._Project.Develop.Runtime.Configs.Meta.Abilities
     {
         [SerializeField] private List<StatUpgradeCostConfig> _stats = new List<StatUpgradeCostConfig>();
 
-        public StatUpgradeCostConfig GetStatConfig(StatTypes type)
+        public StatUpgradeCostConfig GetStatConfig(AbilityTypes type)
             => _stats.First(s => s.Type == type);
     }
 
     [Serializable]
     public class StatUpgradeCostConfig
     {
-        [field: SerializeField] public StatTypes Type { get; private set; }
+        [field: SerializeField] public AbilityTypes Type { get; private set; }
         [field: SerializeField] public List<float> StatValues { get; private set; }
         [field: SerializeField] public CurrencyTypes CostType { get; private set; }
         [field: SerializeField] public List<int> UpgradeToNextLevelCost { get; private set; }

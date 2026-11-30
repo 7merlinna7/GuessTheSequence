@@ -7,7 +7,7 @@ namespace Assets._Project.Develop.Runtime.Configs.Gameplay.Abilities
     [CreateAssetMenu(menuName = "Configs/Gameplay/Abilities/StatChangeAbilityConfig", fileName = "StatChangeAbilityConfig")]
     public class StatChangeAbilityConfig : AbilityConfig
     {
-        [field: SerializeField] public StatTypes statType { get; private set; }
+        [field: SerializeField] public AbilityTypes statType { get; private set; }
 
         [SerializeField] private StatChangeOperation _operation;
         [SerializeField] private float _value;

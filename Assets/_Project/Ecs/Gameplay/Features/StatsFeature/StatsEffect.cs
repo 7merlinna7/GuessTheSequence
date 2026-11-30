@@ -5,16 +5,16 @@ namespace Assets._Project.Ecs.Gameplay.Features.StatsFeature
 {
     public class StatsEffect : IStatsEffect
     {
-        private StatTypes _statType;
+        private AbilityTypes _statType;
         private Func<float, float> _applyEffect;
 
-        public StatsEffect(StatTypes statType, Func<float, float> applyEffect)
+        public StatsEffect(AbilityTypes statType, Func<float, float> applyEffect)
         {
             _statType = statType;
             _applyEffect = applyEffect;
         }
 
-        public void ApplyTo(Dictionary<StatTypes, float> stats)
+        public void ApplyTo(Dictionary<AbilityTypes, float> stats)
         {
             stats[_statType] = _applyEffect(stats[_statType]);
         }

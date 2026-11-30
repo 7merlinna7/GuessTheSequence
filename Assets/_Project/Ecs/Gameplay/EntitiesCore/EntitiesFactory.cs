@@ -184,15 +184,15 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
 
             _monoEntitiesFactory.Create(entity, position, "Entities/Explotion");
 
-            Dictionary<StatTypes, float> baseStats = new()
+            Dictionary<AbilityTypes, float> baseStats = new()
             {
-                {StatTypes.Damage, explotionDamage},
+                {AbilityTypes.Damage, explotionDamage},
             };
 
-            Dictionary<StatTypes, float> modifiedStatsStats = new(baseStats);
+            Dictionary<AbilityTypes, float> modifiedStatsStats = new(baseStats);
 
             StatsEffectsList statsEffectsList = new StatsEffectsList();
-            statsEffectsList.Add(new StatsEffect(StatTypes.Damage,stat => stat * 1.2f));
+            statsEffectsList.Add(new StatsEffect(AbilityTypes.Damage,stat => stat * 1.2f));
 
             entity
                 .AddStatEffects(statsEffectsList)

@@ -359,48 +359,48 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
 
 		public Assets._Project.Ecs.Gameplay.Features.StatsFeature.BaseStats BaseStatsC => GetComponent<Assets._Project.Ecs.Gameplay.Features.StatsFeature.BaseStats>();
 
-		public System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.StatTypes, System.Single> BaseStats => BaseStatsC.Value;
+		public System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.AbilityTypes, System.Single> BaseStats => BaseStatsC.Value;
 
-		public bool TryGetBaseStats(out System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.StatTypes, System.Single> value)
+		public bool TryGetBaseStats(out System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.AbilityTypes, System.Single> value)
 		{
 			bool result = TryGetComponent (out Assets._Project.Ecs.Gameplay.Features.StatsFeature.BaseStats component);
 			if (result)
 				value = component.Value;
 			else
-				value = default(System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.StatTypes, System.Single>);
+				value = default(System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.AbilityTypes, System.Single>);
 			return result;
 		}
 
 		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddBaseStats()
 		{
-			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.StatsFeature.BaseStats() {Value = new System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.StatTypes, System.Single>() });
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.StatsFeature.BaseStats() {Value = new System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.AbilityTypes, System.Single>() });
 		}
 
-		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddBaseStats(System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.StatTypes, System.Single> value)
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddBaseStats(System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.AbilityTypes, System.Single> value)
 		{
 			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.StatsFeature.BaseStats() {Value = value}); 
 		}
 
 		public Assets._Project.Ecs.Gameplay.Features.StatsFeature.ModifiedStats ModifiedStatsC => GetComponent<Assets._Project.Ecs.Gameplay.Features.StatsFeature.ModifiedStats>();
 
-		public System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.StatTypes, System.Single> ModifiedStats => ModifiedStatsC.Value;
+		public System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.AbilityTypes, System.Single> ModifiedStats => ModifiedStatsC.Value;
 
-		public bool TryGetModifiedStats(out System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.StatTypes, System.Single> value)
+		public bool TryGetModifiedStats(out System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.AbilityTypes, System.Single> value)
 		{
 			bool result = TryGetComponent (out Assets._Project.Ecs.Gameplay.Features.StatsFeature.ModifiedStats component);
 			if (result)
 				value = component.Value;
 			else
-				value = default(System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.StatTypes, System.Single>);
+				value = default(System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.AbilityTypes, System.Single>);
 			return result;
 		}
 
 		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddModifiedStats()
 		{
-			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.StatsFeature.ModifiedStats() {Value = new System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.StatTypes, System.Single>() });
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.StatsFeature.ModifiedStats() {Value = new System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.AbilityTypes, System.Single>() });
 		}
 
-		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddModifiedStats(System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.StatTypes, System.Single> value)
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddModifiedStats(System.Collections.Generic.Dictionary<Assets._Project.Ecs.Gameplay.Features.StatsFeature.AbilityTypes, System.Single> value)
 		{
 			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.StatsFeature.ModifiedStats() {Value = value}); 
 		}
