@@ -15,7 +15,7 @@ MonoBehaviour:
   <ID>k__BackingField: DamageArea
   <Name>k__BackingField: DamageArea
   <Description>k__BackingField: Create damage area
-  <Icon>k__BackingField: {fileID: 21300064, guid: 1eaee135ce037439d925cee5e41ce026,
+  <Icon>k__BackingField: {fileID: 21300000, guid: cbbdfb01ca03f1c449ce2b55102d1f0a,
     type: 3}
   <Price>k__BackingField: 80
   <CurrencyType>k__BackingField: 0

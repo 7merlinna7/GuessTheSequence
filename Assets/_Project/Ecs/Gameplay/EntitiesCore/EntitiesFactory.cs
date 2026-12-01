@@ -16,6 +16,7 @@ using Assets._Project.Ecs.Gameplay.Features.Sensors;
 using Assets._Project.Ecs.Gameplay.Features.SpawnFeature;
 using Assets._Project.Ecs.Gameplay.Features.StatsFeature;
 using Assets._Project.Ecs.Gameplay.Features.TeamsFeature;
+using Assets._Project.Ecs.Gameplay.Features.TowerFeature;
 using Assets._Project.Ecs.Utilities.Conditions;
 using System.Collections.Generic;
 using UnityEngine;
@@ -35,6 +36,49 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
             _entitiesLifeContext = _container.Resolve<EntitiesLifeContext>();
             _monoEntitiesFactory = _container.Resolve<MonoEntitiesFactory>();
             _collidersRegistryService = _container.Resolve<CollidersRegistryService>();
+        }
+
+        public Entity CreatePlayer(TowerHolderService towerHolder)
+        {
+            Entity entity = new Entity();
+
+            Dictionary<AbilityTypes, float> baseStats = new()
+            {
+                {AbilityTypes.Damage, 50},
+            };
+            Dictionary<AbilityTypes, float> modifiedStatsStats = new(baseStats);
+
+            StatsEffectsList statsEffectsList = new StatsEffectsList();
+            statsEffectsList.Add(new StatsEffect(AbilityTypes.Damage, stat => stat * (1.0f + 0.2f)));
+
+            entity
+                //IncreeseDamageAbility
+                .AddExplotionDamage(new ReactiveVariable<float>(50))
+                .AddStatEffects(statsEffectsList)
+                .AddBaseStats(baseStats)
+                .AddModifiedStats(modifiedStatsStats)
+                .AddAbilities()
+                .AddSystem(new AbilityOnAddActivatorSystem())
+                .AddSystem(new DamageStatSynchronizerSystem())
+                .AddSystem(new StatsEffectsApplierSystem())
+
+
+                //regenerationAbility
+                .AddCurrentTarget(new ReactiveVariable<Entity>(towerHolder.Tower))
+                .AddTargetRegenerationInitialTime(new ReactiveVariable<float>(1))
+                .AddTargetRegenerationCurrentTime()
+                .AddTargetRegenerationСoefficient(new ReactiveVariable<float>(0.05f))
+                .AddTargetRegenerationIsActive()
+                .AddSystem(new TargetRegenerationSystem())
+
+                //DealDamageToEnemiesAbility
+
+
+                ;
+
+            _entitiesLifeContext.Add(entity);
+
+            return entity;
         }
 
         public Entity CreateDamageArea(Vector3 position,float damage, Teams team)
@@ -184,23 +228,7 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
 
             _monoEntitiesFactory.Create(entity, position, "Entities/Explotion");
 
-            Dictionary<AbilityTypes, float> baseStats = new()
-            {
-                {AbilityTypes.Damage, explotionDamage},
-            };
-
-            Dictionary<AbilityTypes, float> modifiedStatsStats = new(baseStats);
-
-            StatsEffectsList statsEffectsList = new StatsEffectsList();
-            statsEffectsList.Add(new StatsEffect(AbilityTypes.Damage,stat => stat * 1.2f));
-
             entity
-                .AddStatEffects(statsEffectsList)
-                .AddBaseStats(baseStats)
-                .AddModifiedStats(modifiedStatsStats)
-                .AddAbilities()//////
-                .AddSystem(new AbilityOnAddActivatorSystem())
-
                 .AddIsExplode()
                 .AddExplotionRadius(new ReactiveVariable<float>(explotionRadius))
                 .AddExplotionDamage(new ReactiveVariable<float>(explotionDamage))
@@ -214,8 +242,6 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
 
             //systems
             entity
-                .AddSystem(new DamageStatSynchronizerSystem())
-                .AddSystem(new StatsEffectsApplierSystem())
                 .AddSystem(new ExplotionContactsDetectingSystem(_entitiesLifeContext))
                 .AddSystem(new ExplotionContactsEntitiesFilterSystem(_collidersRegistryService))
                 .AddSystem(new DealDamageOnExplotionSystem());

@@ -1727,6 +1727,102 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
 			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.AbilitiesComponent() {Value = value}); 
 		}
 
+		public Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationСoefficient TargetRegenerationСoefficientC => GetComponent<Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationСoefficient>();
+
+		public Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> TargetRegenerationСoefficient => TargetRegenerationСoefficientC.Value;
+
+		public bool TryGetTargetRegenerationСoefficient(out Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent (out Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationСoefficient component);
+			if (result)
+				value = component.Value;
+			else
+				value = default(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddTargetRegenerationСoefficient()
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationСoefficient() {Value = new Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() });
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddTargetRegenerationСoefficient(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationСoefficient() {Value = value}); 
+		}
+
+		public Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationInitialTime TargetRegenerationInitialTimeC => GetComponent<Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationInitialTime>();
+
+		public Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> TargetRegenerationInitialTime => TargetRegenerationInitialTimeC.Value;
+
+		public bool TryGetTargetRegenerationInitialTime(out Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent (out Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationInitialTime component);
+			if (result)
+				value = component.Value;
+			else
+				value = default(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddTargetRegenerationInitialTime()
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationInitialTime() {Value = new Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() });
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddTargetRegenerationInitialTime(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationInitialTime() {Value = value}); 
+		}
+
+		public Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationCurrentTime TargetRegenerationCurrentTimeC => GetComponent<Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationCurrentTime>();
+
+		public Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> TargetRegenerationCurrentTime => TargetRegenerationCurrentTimeC.Value;
+
+		public bool TryGetTargetRegenerationCurrentTime(out Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent (out Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationCurrentTime component);
+			if (result)
+				value = component.Value;
+			else
+				value = default(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddTargetRegenerationCurrentTime()
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationCurrentTime() {Value = new Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() });
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddTargetRegenerationCurrentTime(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationCurrentTime() {Value = value}); 
+		}
+
+		public Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationIsActive TargetRegenerationIsActiveC => GetComponent<Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationIsActive>();
+
+		public Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> TargetRegenerationIsActive => TargetRegenerationIsActiveC.Value;
+
+		public bool TryGetTargetRegenerationIsActive(out Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			bool result = TryGetComponent (out Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationIsActive component);
+			if (result)
+				value = component.Value;
+			else
+				value = default(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>);
+			return result;
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddTargetRegenerationIsActive()
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationIsActive() {Value = new Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>() });
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddTargetRegenerationIsActive(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationIsActive() {Value = value}); 
+		}
+
 		public Assets._Project.Ecs.Gameplay.Common.RigidbodyComponent RigidbodyC => GetComponent<Assets._Project.Ecs.Gameplay.Common.RigidbodyComponent>();
 
 		public UnityEngine.Rigidbody Rigidbody => RigidbodyC.Value;
