@@ -33,7 +33,7 @@ namespace Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities
 
         public void OnUpdate(float deltaTime)
         {
-            if (_target.Value == null || _targetRegenerationIsActive.Value == false)
+            if (_target.Value == null /*|| _targetRegenerationIsActive.Value == false*/)
                 return;
 
             _targetRegenerationCurrentTime.Value += deltaTime;
