@@ -52,6 +52,7 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
             statsEffectsList.Add(new StatsEffect(AbilityTypes.Damage, stat => stat * (1.0f + 0.2f)));
 
             entity
+                .AddTeam(new ReactiveVariable<Teams>(Teams.Player))
                 //IncreeseDamageAbility
                 .AddExplotionDamage(new ReactiveVariable<float>(50))
                 .AddStatEffects(statsEffectsList)
@@ -72,7 +73,11 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
                 .AddSystem(new TargetRegenerationSystem())
 
                 //DealDamageToEnemiesAbility
-
+                .AddDamageToEnemies(new ReactiveVariable<float>(10))
+                .AddDealDamageToEnemiesIsActive(new ReactiveVariable<bool>(true))
+                .AddResetAbilityEvent()
+                .AddEnemiesCountToDamage(new ReactiveVariable<int>(2))
+                .AddSystem(new DealDamageToEnemiesSystem(_entitiesLifeContext))
 
                 ;
 

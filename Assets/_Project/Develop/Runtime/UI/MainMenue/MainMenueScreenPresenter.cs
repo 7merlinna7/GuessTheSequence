@@ -48,6 +48,7 @@ namespace Assets._Project.Develop.Runtime.UI.MainMenue
         {
             _screen.ResetStatisticsButtonClicked += OnResetStatisticsButtonClicked;
             _screen.PlayButtonClicked += OnPlayButtonClicked;
+            _screen.ShopButtonClicked += OpenShopPopup;
 
             _resetStatisticChecker.StatisticsReset += OpenConfirmPopup;
 
@@ -62,6 +63,7 @@ namespace Assets._Project.Develop.Runtime.UI.MainMenue
         {
             _screen.ResetStatisticsButtonClicked -= OnResetStatisticsButtonClicked;
             _screen.PlayButtonClicked -= OnPlayButtonClicked;
+            _screen.ShopButtonClicked -= OpenShopPopup;
 
             _resetStatisticChecker.StatisticsReset -= OpenConfirmPopup;
 
@@ -69,6 +71,11 @@ namespace Assets._Project.Develop.Runtime.UI.MainMenue
                 presenter.Dispose();
 
             _childPresenters.Clear();
+        }
+
+        private void OpenShopPopup()
+        {
+
         }
 
         private void OpenConfirmPopup(string text)

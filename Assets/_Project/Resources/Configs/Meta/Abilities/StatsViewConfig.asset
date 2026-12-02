@@ -15,5 +15,16 @@ MonoBehaviour:
   _statsShowDatas:
   - <Type>k__BackingField: 1
     <Name>k__BackingField: Boost damage
+    <Sprite>k__BackingField: {fileID: 21300082, guid: 1eaee135ce037439d925cee5e41ce026,
+      type: 3}
+    <Description>k__BackingField: Increes player damage value.
+  - <Type>k__BackingField: 2
+    <Name>k__BackingField: Tower healing
+    <Sprite>k__BackingField: {fileID: 21300068, guid: 1eaee135ce037439d925cee5e41ce026,
+      type: 3}
+    <Description>k__BackingField: Adds health recovery to your tower.
+  - <Type>k__BackingField: 3
+    <Name>k__BackingField: Enemies killer
     <Sprite>k__BackingField: {fileID: 21300000, guid: 1eaee135ce037439d925cee5e41ce026,
       type: 3}
+    <Description>k__BackingField: Deal damage to some enemies.

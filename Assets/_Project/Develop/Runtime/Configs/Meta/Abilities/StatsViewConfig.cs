@@ -11,6 +11,8 @@ namespace Assets._Project.Develop.Runtime.Configs.Meta.Abilities
     {
         [SerializeField] private List<StatViewConfig> _statsShowDatas = new List<StatViewConfig>();
 
+        public IReadOnlyList<StatViewConfig> StatsShowDatas => _statsShowDatas;
+
         public StatViewConfig GetStatViewData(AbilityTypes type) => _statsShowDatas.First(s => s.Type == type);
     }
 
@@ -20,5 +22,6 @@ namespace Assets._Project.Develop.Runtime.Configs.Meta.Abilities
         [field: SerializeField] public AbilityTypes Type { get; private set; }
         [field: SerializeField] public string Name { get; private set; }
         [field: SerializeField] public Sprite Sprite { get; private set; }
+        [field: SerializeField] public string Description { get; private set; }
     }
 }

@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Assets._Project.Develop.Runtime.Configs.Gameplay.Buttons
 {

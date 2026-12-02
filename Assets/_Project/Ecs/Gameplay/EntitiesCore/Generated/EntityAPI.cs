@@ -1727,6 +1727,102 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
 			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.AbilitiesComponent() {Value = value}); 
 		}
 
+		public Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.DealDamageToEnemiesIsActive DealDamageToEnemiesIsActiveC => GetComponent<Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.DealDamageToEnemiesIsActive>();
+
+		public Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> DealDamageToEnemiesIsActive => DealDamageToEnemiesIsActiveC.Value;
+
+		public bool TryGetDealDamageToEnemiesIsActive(out Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			bool result = TryGetComponent (out Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.DealDamageToEnemiesIsActive component);
+			if (result)
+				value = component.Value;
+			else
+				value = default(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>);
+			return result;
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddDealDamageToEnemiesIsActive()
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.DealDamageToEnemiesIsActive() {Value = new Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>() });
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddDealDamageToEnemiesIsActive(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.DealDamageToEnemiesIsActive() {Value = value}); 
+		}
+
+		public Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.DamageToEnemies DamageToEnemiesC => GetComponent<Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.DamageToEnemies>();
+
+		public Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> DamageToEnemies => DamageToEnemiesC.Value;
+
+		public bool TryGetDamageToEnemies(out Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent (out Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.DamageToEnemies component);
+			if (result)
+				value = component.Value;
+			else
+				value = default(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddDamageToEnemies()
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.DamageToEnemies() {Value = new Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() });
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddDamageToEnemies(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.DamageToEnemies() {Value = value}); 
+		}
+
+		public Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.EnemiesCountToDamage EnemiesCountToDamageC => GetComponent<Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.EnemiesCountToDamage>();
+
+		public Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Int32> EnemiesCountToDamage => EnemiesCountToDamageC.Value;
+
+		public bool TryGetEnemiesCountToDamage(out Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Int32> value)
+		{
+			bool result = TryGetComponent (out Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.EnemiesCountToDamage component);
+			if (result)
+				value = component.Value;
+			else
+				value = default(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Int32>);
+			return result;
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddEnemiesCountToDamage()
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.EnemiesCountToDamage() {Value = new Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Int32>() });
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddEnemiesCountToDamage(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Int32> value)
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.EnemiesCountToDamage() {Value = value}); 
+		}
+
+		public Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.ResetAbilityEvent ResetAbilityEventC => GetComponent<Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.ResetAbilityEvent>();
+
+		public Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent ResetAbilityEvent => ResetAbilityEventC.Value;
+
+		public bool TryGetResetAbilityEvent(out Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			bool result = TryGetComponent (out Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.ResetAbilityEvent component);
+			if (result)
+				value = component.Value;
+			else
+				value = default(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent);
+			return result;
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddResetAbilityEvent()
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.ResetAbilityEvent() {Value = new Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent() });
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddResetAbilityEvent(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.ResetAbilityEvent() {Value = value}); 
+		}
+
 		public Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationСoefficient TargetRegenerationСoefficientC => GetComponent<Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities.TargetRegenerationСoefficient>();
 
 		public Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> TargetRegenerationСoefficient => TargetRegenerationСoefficientC.Value;

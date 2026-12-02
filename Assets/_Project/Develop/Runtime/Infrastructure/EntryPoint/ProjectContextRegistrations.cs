@@ -1,6 +1,7 @@
 ﻿using Assets._Project.Develop.Runtime.Infrastructure.DI;
 using Assets._Project.Develop.Runtime.Meta.Features;
 using Assets._Project.Develop.Runtime.Meta.Features.PlayerStatistics;
+using Assets._Project.Develop.Runtime.Meta.Features.UpgaradeAbilities;
 using Assets._Project.Develop.Runtime.Meta.Features.Wallet;
 using Assets._Project.Develop.Runtime.UI;
 using Assets._Project.Develop.Runtime.UI.Core;
@@ -54,7 +55,12 @@ namespace Assets._Project.Develop.Runtime.Infrastructure.EntryPoint
             container.RegisterAsSingle(CreateTimerService);
 
             container.RegisterAsSingle(CreatePurchaseChecker);
+
+            container.RegisterAsSingle(CreateUpgrageAbilitiesService).NonLazy();
         }
+
+        private static UpgrageAbilitiesService CreateUpgrageAbilitiesService(DIContainer c)
+            => new UpgrageAbilitiesService(c.Resolve<PlayerDataProvider>(),c.Resolve<ConfigsProviderService>());
 
         private static PurchaseChecker CreatePurchaseChecker(DIContainer c)
          => new PurchaseChecker(

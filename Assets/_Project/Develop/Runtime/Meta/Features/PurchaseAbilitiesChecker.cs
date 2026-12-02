@@ -1,5 +1,6 @@
 ﻿using Assets._Project.Develop.Runtime.Configs.Gameplay.Abilities;
 using Assets._Project.Develop.Runtime.Meta.Features.Wallet;
+using Assets._Project.Ecs.Gameplay.Features.StatsFeature;
 using System.Collections.Generic;
 
 namespace Assets._Project.Develop.Runtime.Meta.Features
@@ -20,7 +21,20 @@ namespace Assets._Project.Develop.Runtime.Meta.Features
             InitializeAbilitiesInfo();
         }
 
-        public bool PurchaseAbilitiyBy(string abilityId)
+        public bool TryPurchase(CurrencyTypes currency,int price)
+        {
+            if(_wallet.Enough(currency,price))
+            {
+                _wallet.Spend(currency,price);
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        public bool PurchaseActiveAbilitiyBy(string abilityId)
         {
             if(abilityId.Equals(_noneAbilityID))
                 return false;

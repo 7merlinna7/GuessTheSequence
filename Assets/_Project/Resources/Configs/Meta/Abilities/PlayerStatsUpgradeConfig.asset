@@ -13,7 +13,18 @@ MonoBehaviour:
   m_Name: PlayerStatsUpgradeConfig
   m_EditorClassIdentifier: 
   _stats:
-  - <Type>k__BackingField: 0
-    <StatValues>k__BackingField: []
-    <CostType>k__BackingField: 0
-    <UpgradeToNextLevelCost>k__BackingField: 
+  - <Type>k__BackingField: 1
+    <StatValues>k__BackingField:
+    - 20
+    <CostType>k__BackingField: 1
+    <UpgradeToNextLevelCost>k__BackingField: 64000000
+  - <Type>k__BackingField: 2
+    <StatValues>k__BackingField:
+    - 0.01
+    <CostType>k__BackingField: 1
+    <UpgradeToNextLevelCost>k__BackingField: 96000000
+  - <Type>k__BackingField: 3
+    <StatValues>k__BackingField:
+    - 1
+    <CostType>k__BackingField: 1
+    <UpgradeToNextLevelCost>k__BackingField: c8000000

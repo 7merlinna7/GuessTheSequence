@@ -28,18 +28,21 @@ namespace Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities
             _targetRegenerationСoefficient = entity.TargetRegenerationСoefficient;
             _targetRegenerationIsActive = entity.TargetRegenerationIsActive;
 
-            _targetRegenerationCurrentTime.Value = 0;
+            RestartTimer();
         }
 
         public void OnUpdate(float deltaTime)
         {
-            if (_target.Value == null /*|| _targetRegenerationIsActive.Value == false*/)
+            if (_target.Value == null || _targetRegenerationIsActive.Value == false)
                 return;
 
             _targetRegenerationCurrentTime.Value += deltaTime;
 
-            if(_targetRegenerationCurrentTime.Value >= _targetRegenerationInitialTime.Value)
+            if (_targetRegenerationCurrentTime.Value >= _targetRegenerationInitialTime.Value)
+            {
                 RegenerateTargetHealth();
+                RestartTimer();
+            }
         }
 
         private void RegenerateTargetHealth()
@@ -51,8 +54,8 @@ namespace Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities
                 _targetCurrentHealth.Value = newHealth;
             else
                 _targetCurrentHealth.Value = _targetMaxHealth.Value;
-
-            _targetRegenerationCurrentTime.Value = 0;
         }
+
+        private void RestartTimer() => _targetRegenerationCurrentTime.Value = 0;
     }
 }

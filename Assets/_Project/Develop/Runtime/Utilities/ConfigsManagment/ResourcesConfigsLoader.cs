@@ -2,6 +2,7 @@ using Assets._Project.Develop.Runtime.Configs.Gameplay.Abilities;
 using Assets._Project.Develop.Runtime.Configs.Gameplay.Buttons;
 using Assets._Project.Develop.Runtime.Configs.Gameplay.Levels;
 using Assets._Project.Develop.Runtime.Configs.Meta.Abilities;
+using Assets._Project.Develop.Runtime.Configs.Meta.AbilitiesUpgradeShop;
 using Assets._Project.Develop.Runtime.Configs.Meta.PlayerStatistics;
 using Assets._Project.Develop.Runtime.Configs.Meta.Wallet;
 using Assets._Project.Develop.Runtime.Utilites.AssetsManagment;
@@ -25,7 +26,8 @@ namespace Assets._Project.Develop.Runtime.Utilites.ConfigsManagment
             { typeof(AbilitySelectButtonConfig),"Configs/Gameplay/UI/AbilitySelectButtonConfig"},
             { typeof(ActiveAbilitiesConfigsContainer),"Configs/Abilities/ActiveAbilities/ActiveAbilitiesConfigsContainer"},
             { typeof(PlayerStatsUpgradeConfig),"Configs/Meta/Abilities/PlayerStatsUpgradeConfig"},
-            { typeof(StatsViewConfig),"Configs/Meta/Abilities/StatsViewConfig"}
+            { typeof(StatsViewConfig),"Configs/Meta/Abilities/StatsViewConfig"},
+            { typeof(PurchaseButtonConfig),"Configs/Meta/Abilities/PurchaseButtonConfig"}
         };
 
         public ResourcesConfigsLoader(ResourcesAssetsLoader resources)

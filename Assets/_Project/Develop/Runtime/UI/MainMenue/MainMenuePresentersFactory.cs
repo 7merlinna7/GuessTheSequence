@@ -1,6 +1,13 @@
-﻿using Assets._Project.Develop.Runtime.Infrastructure.DI;
+﻿using Assets._Project.Develop.Runtime.Configs.Gameplay.Abilities;
+using Assets._Project.Develop.Runtime.Configs.Meta.Abilities;
+using Assets._Project.Develop.Runtime.Configs.Meta.AbilitiesUpgradeShop;
+using Assets._Project.Develop.Runtime.Configs.Meta.Wallet;
+using Assets._Project.Develop.Runtime.Infrastructure.DI;
 using Assets._Project.Develop.Runtime.Meta.Features;
+using Assets._Project.Develop.Runtime.Meta.Features.UpgaradeAbilities;
 using Assets._Project.Develop.Runtime.Meta.Infrastructure;
+using Assets._Project.Develop.Runtime.UI.MainMenue.ShopPopup;
+using Assets._Project.Develop.Runtime.Utilites.ConfigsManagment;
 using Assets._Project.Develop.Runtime.Utilites.CoroutinesManagment;
 using Assets._Project.Develop.Runtime.Utilities.DataManagement.DataProviders;
 
@@ -13,6 +20,30 @@ namespace Assets._Project.Develop.Runtime.UI.MainMenue
         public MainMenuePresentersFactory(DIContainer container)
         {
             _container = container;
+        }
+
+        public ShopPopupPresenter CreateShopPopupPresenter(ShopPopupView view)
+        {
+            return new ShopPopupPresenter(
+                _container.Resolve<ICoroutinesPerformer>(),
+                view,
+                this,
+                _container.Resolve<ConfigsProviderService>().GetConfig<PlayerStatsUpgradeConfig>(),
+                _container.Resolve<ConfigsProviderService>().GetConfig<StatsViewConfig>(),
+                _container.Resolve<UpgrageAbilitiesService>(),
+                _container.Resolve<PurchaseAbilitiesChecker>()
+                );
+        }
+
+        public AbilityPurchasePresenter CreateAbilityPurchasePresenter(AbilityPurchaseView view,StatViewConfig abilityConfig,StatUpgradeCostConfig upgradeCostConfig)
+        {
+            return new AbilityPurchasePresenter(
+                view,
+                abilityConfig,
+                _container.Resolve<ConfigsProviderService>().GetConfig<CurrencyIconsConfig>(),
+                upgradeCostConfig,
+                _container.Resolve<ConfigsProviderService>().GetConfig<PurchaseButtonConfig>()
+                );
         }
 
         public MainMenueScreenPresenter CreateMainMenueScreen(MainMenueScreenView view)

@@ -15,7 +15,7 @@ MonoBehaviour:
   <PrefabPath>k__BackingField: Entities/Enemies/RangeEnemy
   <MoveSpeed>k__BackingField: 10
   <RotationSpeed>k__BackingField: 900
-  <MaxHealth>k__BackingField: 1
+  <MaxHealth>k__BackingField: 100
   <DeathProcessTime>k__BackingField: 0
   <SpawnProcessTime>k__BackingField: 1
   <InstantAttackDamage>k__BackingField: 10

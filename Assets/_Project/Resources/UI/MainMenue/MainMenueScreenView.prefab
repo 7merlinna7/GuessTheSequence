@@ -242,7 +242,7 @@ MonoBehaviour:
     m_FadeDuration: 0.1
   m_SpriteState:
     m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 21300090, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
+    m_PressedSprite: {fileID: 21300092, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
     m_SelectedSprite: {fileID: 21300090, guid: 1eaee135ce037439d925cee5e41ce026, type: 3}
     m_DisabledSprite: {fileID: 0}
   m_AnimationTriggers:
@@ -405,6 +405,7 @@ MonoBehaviour:
   <WalletView>k__BackingField: {fileID: 3860008858034365898}
   _resetStatisticsButton: {fileID: 1671743140931925486}
   _playButton: {fileID: 7295811039317607236}
+  _shopButton: {fileID: 7301480293913407857}
 --- !u!222 &-3162918542296161990
 CanvasRenderer:
   m_ObjectHideFlags: 0

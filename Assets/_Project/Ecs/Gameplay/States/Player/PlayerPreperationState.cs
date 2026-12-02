@@ -42,7 +42,7 @@ namespace Assets._Project.Ecs.Gameplay.States.Player
 
         protected override void OnMouseButtonClicked()
         {
-            if(_purchaseChecker.PurchaseAbilitiyBy(_currentAbility.Value))
+            if(_purchaseChecker.PurchaseActiveAbilitiyBy(_currentAbility.Value))
             _playerAbilitiesFactory.CreateAbilityBy(_currentAbility.Value,_rayShooter.Shoot());
         }
 
