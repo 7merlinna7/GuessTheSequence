@@ -21,11 +21,11 @@ namespace Assets._Project.Develop.Runtime.Meta.Features
             _playerStatistics = playerStatistics;
         }
 
-        public bool GetBomb()
+        public bool TryPurchase(CurrencyTypes currency, int price)
         {
-            if (_wallet.Enough(CurrencyTypes.Gold, _bombPrice))
+            if (_wallet.Enough(currency, price))
             {
-                _wallet.Spend(CurrencyTypes.Gold, _bombPrice);
+                _wallet.Spend(currency, price);
                 return true;
             }
             else

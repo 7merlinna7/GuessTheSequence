@@ -39,6 +39,7 @@ namespace Assets._Project.Develop.Runtime.Meta.Infrastructure
             return new MainMenuePopupService(
                 c.Resolve<ViewsFactory>(),
                 c.Resolve<ProjectPresentersFactory>(),
+                c.Resolve<MainMenuePresentersFactory>(),
                 c.Resolve<ScreenUIRoot>());
         }
 

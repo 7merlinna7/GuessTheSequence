@@ -10,7 +10,7 @@ namespace Assets._Project.Develop.Runtime.UI.MainMenue.ShopPopup
 
         [SerializeField] private List<AbilityPurchaseView> _abilities;
 
-        public IReadOnlyList<AbilityPurchaseView> AbilitiesViews;
+        public IReadOnlyList<AbilityPurchaseView> AbilitiesViews => _abilities;
 
         protected override void ModifyShowAnimation(Sequence animation)
         {

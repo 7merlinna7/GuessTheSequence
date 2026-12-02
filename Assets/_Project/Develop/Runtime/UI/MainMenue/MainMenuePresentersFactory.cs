@@ -1,5 +1,4 @@
-﻿using Assets._Project.Develop.Runtime.Configs.Gameplay.Abilities;
-using Assets._Project.Develop.Runtime.Configs.Meta.Abilities;
+﻿using Assets._Project.Develop.Runtime.Configs.Meta.Abilities;
 using Assets._Project.Develop.Runtime.Configs.Meta.AbilitiesUpgradeShop;
 using Assets._Project.Develop.Runtime.Configs.Meta.Wallet;
 using Assets._Project.Develop.Runtime.Infrastructure.DI;
@@ -31,7 +30,8 @@ namespace Assets._Project.Develop.Runtime.UI.MainMenue
                 _container.Resolve<ConfigsProviderService>().GetConfig<PlayerStatsUpgradeConfig>(),
                 _container.Resolve<ConfigsProviderService>().GetConfig<StatsViewConfig>(),
                 _container.Resolve<UpgrageAbilitiesService>(),
-                _container.Resolve<PurchaseAbilitiesChecker>()
+                _container.Resolve<PurchaseChecker>(),
+                _container.Resolve<PlayerDataProvider>()
                 );
         }
 

@@ -75,7 +75,7 @@ namespace Assets._Project.Develop.Runtime.UI.MainMenue
 
         private void OpenShopPopup()
         {
-
+            _popupService.OpenShopPopup();
         }
 
         private void OpenConfirmPopup(string text)

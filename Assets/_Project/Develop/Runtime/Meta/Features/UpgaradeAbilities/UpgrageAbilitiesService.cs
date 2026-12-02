@@ -58,7 +58,7 @@ namespace Assets._Project.Develop.Runtime.Meta.Features.UpgaradeAbilities
         {
             StatUpgradeCostConfig statData = PlayerStatsByLevelConfig.GetStatConfig(ability);
 
-            if(statData.UpgradeToNextLevelCost.Count <= _abilityLevels[ability].Value-1)
+            if(statData.UpgradeToNextLevelCost.Count <= _abilityLevels[ability].Value)
             {
                 currency = default(CurrencyTypes);
                 cost = 0;
@@ -66,7 +66,7 @@ namespace Assets._Project.Develop.Runtime.Meta.Features.UpgaradeAbilities
             }
 
             currency = statData.CostType;
-            cost = statData.UpgradeToNextLevelCost[_abilityLevels[ability].Value-1];
+            cost = statData.UpgradeToNextLevelCost[_abilityLevels[ability].Value];
             return true;
         }
 

@@ -21,19 +21,6 @@ namespace Assets._Project.Develop.Runtime.Meta.Features
             InitializeAbilitiesInfo();
         }
 
-        public bool TryPurchase(CurrencyTypes currency,int price)
-        {
-            if(_wallet.Enough(currency,price))
-            {
-                _wallet.Spend(currency,price);
-                return true;
-            }
-            else
-            {
-                return false;
-            }
-        }
-
         public bool PurchaseActiveAbilitiyBy(string abilityId)
         {
             if(abilityId.Equals(_noneAbilityID))

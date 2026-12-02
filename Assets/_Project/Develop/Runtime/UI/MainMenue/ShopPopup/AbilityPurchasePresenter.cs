@@ -10,7 +10,7 @@ namespace Assets._Project.Develop.Runtime.UI.MainMenue.ShopPopup
 {
     public class AbilityPurchasePresenter : IPresenter
     {
-        public event Action<AbilityTypes> OnPurchaseClick;
+        public event Action<AbilityTypes,AbilityPurchasePresenter> OnPurchaseClick;
         public AbilityTypes AbilityType { get; private set; }
 
         private AbilityPurchaseView _view;
@@ -44,7 +44,7 @@ namespace Assets._Project.Develop.Runtime.UI.MainMenue.ShopPopup
             _view.SetAbilityName(_config.Name);
             _view.SetAbilityDescription(_config.Description);
             _view.SetAbilityIcon(_config.Sprite);
-            _view.SetAbilityCost(_upgradeCostConfig.UpgradeToNextLevelCost.ToString());
+            _view.SetAbilityCost(_upgradeCostConfig.UpgradeToNextLevelCost[0].ToString());
             _view.SetCurrencyIcon(_currencyIconsConfig.GetSpriteFor(_upgradeCostConfig.CostType));
             _view.SetPurchaseStatusIcon(_notPurchased);
 
@@ -64,6 +64,6 @@ namespace Assets._Project.Develop.Runtime.UI.MainMenue.ShopPopup
 
         private void SetAbilityPurchasedIcon() => _view.SetPurchaseStatusIcon(_purchased);
 
-        private void OnPurchaseButtonClick() => OnPurchaseClick?.Invoke(AbilityType);
+        private void OnPurchaseButtonClick() => OnPurchaseClick?.Invoke(AbilityType,this);
     }
 }

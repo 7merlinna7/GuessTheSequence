@@ -17,14 +17,14 @@ MonoBehaviour:
     <StatValues>k__BackingField:
     - 20
     <CostType>k__BackingField: 1
-    <UpgradeToNextLevelCost>k__BackingField: 64000000
+    <UpgradeToNextLevelCost>k__BackingField: 01000000
   - <Type>k__BackingField: 2
     <StatValues>k__BackingField:
     - 0.01
     <CostType>k__BackingField: 1
-    <UpgradeToNextLevelCost>k__BackingField: 96000000
+    <UpgradeToNextLevelCost>k__BackingField: 01000000
   - <Type>k__BackingField: 3
     <StatValues>k__BackingField:
     - 1
     <CostType>k__BackingField: 1
-    <UpgradeToNextLevelCost>k__BackingField: c8000000
+    <UpgradeToNextLevelCost>k__BackingField: 01000000
