@@ -14,18 +14,18 @@ namespace Assets._Project.Develop.Runtime.UI.MainMenue.ShopPopup
         public AbilityTypes AbilityType { get; private set; }
 
         private AbilityPurchaseView _view;
-        private StatViewConfig _config;
+        private AbilityViewConfig _config;
         private CurrencyIconsConfig _currencyIconsConfig;
-        private StatUpgradeCostConfig _upgradeCostConfig;
+        private AbilityUpgradeCostConfig _upgradeCostConfig;
 
         private Sprite _purchased;
         private Sprite _notPurchased;
 
         public AbilityPurchasePresenter(
             AbilityPurchaseView view,
-            StatViewConfig config,
+            AbilityViewConfig config,
             CurrencyIconsConfig currencyIconsConfig,
-            StatUpgradeCostConfig upgradeCostConfig,
+            AbilityUpgradeCostConfig upgradeCostConfig,
             PurchaseButtonConfig purchaseButtonConfig)
         {
             _view = view;

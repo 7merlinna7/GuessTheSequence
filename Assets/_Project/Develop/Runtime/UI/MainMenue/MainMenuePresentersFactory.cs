@@ -27,15 +27,15 @@ namespace Assets._Project.Develop.Runtime.UI.MainMenue
                 _container.Resolve<ICoroutinesPerformer>(),
                 view,
                 this,
-                _container.Resolve<ConfigsProviderService>().GetConfig<PlayerStatsUpgradeConfig>(),
-                _container.Resolve<ConfigsProviderService>().GetConfig<StatsViewConfig>(),
+                _container.Resolve<ConfigsProviderService>().GetConfig<PlayerAbilitiesUpgradeConfig>(),
+                _container.Resolve<ConfigsProviderService>().GetConfig<UpgradeAbilitiesViewConfig>(),
                 _container.Resolve<UpgrageAbilitiesService>(),
                 _container.Resolve<PurchaseChecker>(),
                 _container.Resolve<PlayerDataProvider>()
                 );
         }
 
-        public AbilityPurchasePresenter CreateAbilityPurchasePresenter(AbilityPurchaseView view,StatViewConfig abilityConfig,StatUpgradeCostConfig upgradeCostConfig)
+        public AbilityPurchasePresenter CreateAbilityPurchasePresenter(AbilityPurchaseView view,AbilityViewConfig abilityConfig,AbilityUpgradeCostConfig upgradeCostConfig)
         {
             return new AbilityPurchasePresenter(
                 view,

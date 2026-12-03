@@ -14,6 +14,7 @@ using Assets._Project.Develop.Runtime.Utilites.CoroutinesManagment;
 using Assets._Project.Develop.Runtime.Utilities.SceneManagment;
 using Assets._Project.Ecs.Gameplay.EntitiesCore;
 using Assets._Project.Ecs.Gameplay.EntitiesCore.Mono;
+using Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature;
 using Assets._Project.Ecs.Gameplay.Features.AI;
 using Assets._Project.Ecs.Gameplay.Features.AI.States;
 using Assets._Project.Ecs.Gameplay.Features.Enemies;
@@ -38,6 +39,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Infrastructure
             container.RegisterAsSingle(CreateEntitiesLifeContext);
             container.RegisterAsSingle(CreateMonoEntitiesFactory).NonLazy();
             container.RegisterAsSingle(CreateTowerHolderService).NonLazy();
+            container.RegisterAsSingle(CreatePlayerHolderService).NonLazy();
             container.RegisterAsSingle(CreateCollidersRegistryService);
 
             container.RegisterAsSingle(CreateBrainsFactory);
@@ -54,12 +56,27 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Infrastructure
             container.RegisterAsSingle(CreatePlayerAbilitiesFactory);
             container.RegisterAsSingle(CreatePlayerUpgradesFactory);
             container.RegisterAsSingle(CreatePurchaseAbilitiesChecker);
+            container.RegisterAsSingle(CreatePlayerFactory);
+            container.RegisterAsSingle(CreateAbilitiesActivatorService).NonLazy();
 
             //ui
             container.RegisterAsSingle(CreateGameplayUIRoot).NonLazy();
             container.RegisterAsSingle(CreateGameplayScreenPresenter).NonLazy();
             container.RegisterAsSingle(CreateGameplayPresentersFactory);
             container.RegisterAsSingle(CreateGameplayPopupService);
+        }
+
+        private static AbilitiesActivatorService CreateAbilitiesActivatorService(DIContainer c)
+        {
+            return new AbilitiesActivatorService(c.Resolve<PlayerHolderService>());
+        }
+
+        private static PlayerFactory CreatePlayerFactory(DIContainer c)
+        {
+            return new PlayerFactory(
+                c.Resolve<EntitiesFactory>(),
+                c.Resolve<PlayerUpgradesFactory>(),
+                c.Resolve<EntitiesLifeContext>());
         }
 
         private static PurchaseAbilitiesChecker CreatePurchaseAbilitiesChecker(DIContainer c)
@@ -70,7 +87,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Infrastructure
         private static PlayerUpgradesFactory CreatePlayerUpgradesFactory(DIContainer c)
             => new PlayerUpgradesFactory(c);
         private static PlayerGameplayAbilitiesFactory CreatePlayerAbilitiesFactory (DIContainer c)
-            => new PlayerGameplayAbilitiesFactory(c.Resolve<EntitiesFactory>(),c.Resolve<BrainsFactory>());
+            => new PlayerGameplayAbilitiesFactory(c.Resolve<EntitiesFactory>(),c.Resolve<BrainsFactory>(),c.Resolve<PlayerHolderService>());
         private static GameplayPopupService CreateGameplayPopupService(DIContainer c)
             => new GameplayPopupService(
                 c.Resolve<ViewsFactory>(),
@@ -115,6 +132,9 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Infrastructure
 
         private static TowerHolderService CreateTowerHolderService(DIContainer c)
             => new TowerHolderService(c.Resolve<EntitiesLifeContext>());
+
+        private static PlayerHolderService CreatePlayerHolderService(DIContainer c)
+            => new PlayerHolderService(c.Resolve<EntitiesLifeContext>());
 
         private static StageProviderService CreateStageProviderService(DIContainer c)
             => new StageProviderService(

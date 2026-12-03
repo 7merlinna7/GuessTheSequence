@@ -7,20 +7,20 @@ using UnityEngine;
 
 namespace Assets._Project.Develop.Runtime.Configs.Meta.Abilities
 {
-    [CreateAssetMenu(menuName = "Configs/Meta/PlayerStatsUpgradeConfig", fileName = "PlayerStatsUpgradeConfig")]
-    public class PlayerStatsUpgradeConfig : ScriptableObject
+    [CreateAssetMenu(menuName = "Configs/Meta/PlayerAbilitiesUpgradeConfig", fileName = "PlayerAbilitiesUpgradeConfig")]
+    public class PlayerAbilitiesUpgradeConfig : ScriptableObject
     {
-        [SerializeField] private List<StatUpgradeCostConfig> _stats = new List<StatUpgradeCostConfig>();
+        [SerializeField] private List<AbilityUpgradeCostConfig> _abilities = new List<AbilityUpgradeCostConfig>();
 
-        public StatUpgradeCostConfig GetStatConfig(AbilityTypes type)
-            => _stats.First(s => s.Type == type);
+        public AbilityUpgradeCostConfig GetAbilityConfig(AbilityTypes type)
+            => _abilities.First(s => s.Type == type);
     }
 
     [Serializable]
-    public class StatUpgradeCostConfig
+    public class AbilityUpgradeCostConfig
     {
         [field: SerializeField] public AbilityTypes Type { get; private set; }
-        [field: SerializeField] public List<float> StatValues { get; private set; }
+        [field: SerializeField] public List<float> AbilityStatValues { get; private set; }
         [field: SerializeField] public CurrencyTypes CostType { get; private set; }
         [field: SerializeField] public List<int> UpgradeToNextLevelCost { get; private set; }
     }

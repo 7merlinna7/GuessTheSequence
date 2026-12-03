@@ -25,8 +25,8 @@ namespace Assets._Project.Develop.Runtime.Utilites.ConfigsManagment
             { typeof(CurrencyIconsConfig),"Configs/CurrencyIconsConfig"},
             { typeof(AbilitySelectButtonConfig),"Configs/Gameplay/UI/AbilitySelectButtonConfig"},
             { typeof(ActiveAbilitiesConfigsContainer),"Configs/Abilities/ActiveAbilities/ActiveAbilitiesConfigsContainer"},
-            { typeof(PlayerStatsUpgradeConfig),"Configs/Meta/Abilities/PlayerStatsUpgradeConfig"},
-            { typeof(StatsViewConfig),"Configs/Meta/Abilities/StatsViewConfig"},
+            { typeof(PlayerAbilitiesUpgradeConfig),"Configs/Meta/Abilities/PlayerAbilitiesUpgradeConfig"},
+            { typeof(UpgradeAbilitiesViewConfig),"Configs/Meta/Abilities/UpgradeAbilitiesViewConfig"},
             { typeof(PurchaseButtonConfig),"Configs/Meta/Abilities/PurchaseButtonConfig"}
         };
 

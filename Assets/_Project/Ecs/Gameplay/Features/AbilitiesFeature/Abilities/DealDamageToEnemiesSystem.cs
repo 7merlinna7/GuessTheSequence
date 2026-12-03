@@ -24,6 +24,8 @@ namespace Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities
 
         private ReactiveVariable<int> _enemiesCount;
         private int _enemiesToDamage;
+        private List<Entity> _alreadyDamagedEntities = new();
+
         private ReactiveVariable<float> _damage;
 
         private ReactiveEvent _resetAbility;
@@ -66,6 +68,7 @@ namespace Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities
         {
             _isActive.Value = true;
             _enemiesToDamage = _enemiesCount.Value;
+            _alreadyDamagedEntities.Clear();
         }
 
         private void FilterEnemies()
@@ -88,21 +91,17 @@ namespace Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities
 
         private void DealDamageToEnemies()
         {
-            if (_filtredEnemies.Count >= _enemiesToDamage)
+            foreach (Entity enemy in _filtredEnemies)
             {
-                for (int i = 0; i < _enemiesToDamage; i++)
-                {
-                    Entity enemy = _filtredEnemies[i];
-                    EntitiesHelper.TryTakeDamageFrom(_player, enemy, _damage.Value);
-                }
+                if(_enemiesToDamage == 0)
+                    break;
 
-                _enemiesToDamage = 0;
-            }
-            else
-            {
-                foreach (Entity enemy in _filtredEnemies)
+                if (_alreadyDamagedEntities.Contains(enemy))
+                    continue;
+
+                if (EntitiesHelper.TryTakeDamageFrom(_player, enemy, _damage.Value))
                 {
-                    EntitiesHelper.TryTakeDamageFrom(_player, enemy, _damage.Value);
+                    _alreadyDamagedEntities.Add(enemy);
                     _enemiesToDamage--;
                 }
             }

@@ -10,6 +10,7 @@ using Assets._Project.Ecs.Gameplay;
 using Assets._Project.Ecs.Gameplay.EntitiesCore;
 using Assets._Project.Ecs.Gameplay.Features.AI;
 using Assets._Project.Ecs.Gameplay.Features.AI.States;
+using Assets._Project.Ecs.Gameplay.Features.Player;
 using Assets._Project.Ecs.Gameplay.Features.TowerFeature;
 using System;
 using System.Collections;
@@ -27,6 +28,7 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Infrastructure
         private EntitiesLifeContext _lifeContext;
         private AIBrainsContext _brainsContext;
         private EntitiesFactory _entitiesFactory;
+        private PlayerFactory _playerFactory;
 
         private GameplayScreenPresenter _screenPresenter;
 
@@ -50,14 +52,14 @@ namespace Assets._Project.Develop.Runtime.Gameplay.Infrastructure
             _lifeContext = _container.Resolve<EntitiesLifeContext>();
             _brainsContext = _container.Resolve<AIBrainsContext>();
             _entitiesFactory = _container.Resolve<EntitiesFactory>();
+            _playerFactory = _container.Resolve<PlayerFactory>();
 
             _screenPresenter = _container.Resolve<GameplayScreenPresenter>();
 
             LevelConfig levelConfig = _container.Resolve<ConfigsProviderService>().GetConfig<LevelListConfig>().GetBy(_inputArgs.LevelNumber);
 
             Entity tower = _entitiesFactory.CreateTower(Vector3.zero,levelConfig.TowerMaxHealth);
-
-            _entitiesFactory.CreatePlayer(_container.Resolve<TowerHolderService>());
+            Entity player = _playerFactory.CreatePlayer();
 
             yield break;
         }

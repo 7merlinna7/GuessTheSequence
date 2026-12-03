@@ -18,5 +18,6 @@ namespace Assets._Project.Ecs.Gameplay.States.Player
         {
             _playerAbilitiesFactory.CreateExplotionAttack(_rayShooter.Shoot());
         }
+
     }
 }

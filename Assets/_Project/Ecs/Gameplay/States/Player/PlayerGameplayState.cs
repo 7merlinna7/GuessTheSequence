@@ -8,7 +8,7 @@ namespace Assets._Project.Ecs.Gameplay.States.Player
 {
     public class PlayerGameplayState : State, IUpdatableState
     {
-        protected readonly PlayerGameplayAbilitiesFactory _playerAbilitiesFactory;
+        protected PlayerGameplayAbilitiesFactory _playerAbilitiesFactory;
 
         protected PlayerGameplayRayShooter _rayShooter;
         private PlayerInput _playerInput;

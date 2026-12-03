@@ -9,18 +9,13 @@ namespace Assets._Project.Ecs.Gameplay.Features.Sensors
     {
         private ReactiveVariable<float> _initialTime;
         private ReactiveVariable<float> _currentTime;
-
-        private readonly DealDamageOnContactSystem _contactSystem;
-
-        public BodyContactsResetTimerSystem(DealDamageOnContactSystem contactSystem)
-        {
-            _contactSystem = contactSystem;
-        }
+        private ReactiveEvent _clearProcessedEntitiesEvent;
 
         public void OnInit(Entity entity)
         {
             _initialTime = entity.DamageDelayInitialTime;
             _currentTime = entity.DamageDelayCurrentTime;
+            _clearProcessedEntitiesEvent = entity.ClearProcessedEntitiesEvent;
 
             _currentTime.Value = 0;
         }
@@ -36,7 +31,7 @@ namespace Assets._Project.Ecs.Gameplay.Features.Sensors
         private void ResetTimer()
         {
             _currentTime.Value = 0;
-            _contactSystem.ClearProcessedEntities();
+           _clearProcessedEntitiesEvent?.Invoke();
         }
     }
 }

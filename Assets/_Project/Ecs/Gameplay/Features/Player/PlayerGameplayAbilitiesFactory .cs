@@ -1,4 +1,5 @@
-﻿using Assets._Project.Ecs.Gameplay.EntitiesCore;
+﻿using Assets._Project.Develop.Runtime.Utilities.Reactive;
+using Assets._Project.Ecs.Gameplay.EntitiesCore;
 using Assets._Project.Ecs.Gameplay.Features.AI;
 using Assets._Project.Ecs.Gameplay.Features.TeamsFeature;
 using System;
@@ -6,34 +7,49 @@ using UnityEngine;
 
 namespace Assets._Project.Ecs.Gameplay.Features.Player
 {
-    public class PlayerGameplayAbilitiesFactory 
+    public class PlayerGameplayAbilitiesFactory : IDisposable
     {
         private readonly EntitiesFactory _entitiesFactory;
         private readonly BrainsFactory _brainsFactory;
-        private Teams team = Teams.Player;
+        private IDisposable _playerDisposable;
 
-        public PlayerGameplayAbilitiesFactory(EntitiesFactory entitiesFactory, BrainsFactory brainsFactory)
+        private Teams _team;
+        private ReactiveVariable<float> _attackDamage;
+        private ReactiveVariable<float> _attackRadius;
+
+        public PlayerGameplayAbilitiesFactory(EntitiesFactory entitiesFactory, BrainsFactory brainsFactory, PlayerHolderService playerHolderService)
         {
             _entitiesFactory = entitiesFactory;
             _brainsFactory = brainsFactory;
+
+            _playerDisposable = playerHolderService.PlayerRegistred.Subscribe(InitializePlayer);
         }
 
-        public void CreateAbilityBy(string abilityId,Vector3 position)
+        private void InitializePlayer(Entity player)
+        {
+            _team = player.Team.Value;
+            _attackDamage = player.ExplotionDamage;
+            _attackRadius = player.ExplotionRadius;
+        }
+
+        public void CreateAbilityBy(string abilityId,Vector3 position, out Entity entity)
         {
             switch (abilityId)
             {
                 case "Bomb":
-                    CreateBobm(position);
+                    entity = CreateBobm(position);
                     break;
 
                 case "DamageArea":
-                    CreateDamageArea(position);
+                    entity = CreateDamageArea(position);
                     break;
 
                 case "Turret":
-                    CreateShootingTower(position);
-                break;
+                    entity = CreateShootingTower(position);
+                    break;
+
                 case "None":
+                    entity = null;
                     break;
 
                 default:
@@ -41,25 +57,31 @@ namespace Assets._Project.Ecs.Gameplay.Features.Player
             }
         }
 
-        public void CreateExplotionAttack (Vector3 position)
+        public Entity CreateExplotionAttack (Vector3 position)
         {
-            _entitiesFactory.CreateExplotion(position,team,3f,50f);
+           return _entitiesFactory.CreateExplotion(position,_team,_attackRadius.Value,_attackDamage.Value);
         }
 
-        public void CreateBobm(Vector3 position)
+        public Entity CreateBobm(Vector3 position)
         {
-           _entitiesFactory.CreateBomb(position, team, 1f, 100f);
+           return _entitiesFactory.CreateBomb(position, _team, _attackRadius.Value, 100f);
         }
 
-        public void CreateShootingTower(Vector3 position)
+        public Entity CreateShootingTower(Vector3 position)
         {
-            Entity entity = _entitiesFactory.CreateRangeStayEntity(position,team);
+            Entity entity = _entitiesFactory.CreateRangeStayEntity(position,_team);
             _brainsFactory.CreateStayingRangeEntityBrain(entity);
+            return entity;
         }
 
-        public void CreateDamageArea(Vector3 position)
+        public Entity CreateDamageArea(Vector3 position)
         {
-            _entitiesFactory.CreateDamageArea(position, 10f,team);
+            return _entitiesFactory.CreateDamageArea(position, 10f, _team);
+        }
+
+        public void Dispose()
+        {
+            _playerDisposable.Dispose();
         }
     }
 }

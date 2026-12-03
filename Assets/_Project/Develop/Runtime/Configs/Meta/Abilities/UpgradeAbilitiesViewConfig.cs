@@ -6,18 +6,18 @@ using UnityEngine;
 
 namespace Assets._Project.Develop.Runtime.Configs.Meta.Abilities
 {
-    [CreateAssetMenu(menuName = "Configs/Meta/StatsViewConfig", fileName = "StatsViewConfig")]
-    public class StatsViewConfig : ScriptableObject
+    [CreateAssetMenu(menuName = "Configs/Meta/UpgradeAbilitiesViewConfig", fileName = "UpgradeAbilitiesViewConfig")]
+    public class UpgradeAbilitiesViewConfig : ScriptableObject
     {
-        [SerializeField] private List<StatViewConfig> _statsShowDatas = new List<StatViewConfig>();
+        [SerializeField] private List<AbilityViewConfig> _abilitiesShowDatas = new List<AbilityViewConfig>();
 
-        public IReadOnlyList<StatViewConfig> StatsShowDatas => _statsShowDatas;
+        public IReadOnlyList<AbilityViewConfig> AbilitiesShowDatas => _abilitiesShowDatas;
 
-        public StatViewConfig GetStatViewData(AbilityTypes type) => _statsShowDatas.First(s => s.Type == type);
+        public AbilityViewConfig GetStatViewData(AbilityTypes type) => _abilitiesShowDatas.First(s => s.Type == type);
     }
 
     [Serializable]
-    public class StatViewConfig
+    public class AbilityViewConfig
     {
         [field: SerializeField] public AbilityTypes Type { get; private set; }
         [field: SerializeField] public string Name { get; private set; }

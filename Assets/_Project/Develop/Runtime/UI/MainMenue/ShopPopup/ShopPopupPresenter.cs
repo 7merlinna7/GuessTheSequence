@@ -17,8 +17,8 @@ namespace Assets._Project.Develop.Runtime.UI.MainMenue.ShopPopup
         private ICoroutinesPerformer _coroutinesPerformer;
         private PlayerDataProvider _playerDataProvider;
 
-        private PlayerStatsUpgradeConfig _playerStatsUpgradeConfig;
-        private StatsViewConfig _statsViewConfig;
+        private PlayerAbilitiesUpgradeConfig _playerStatsUpgradeConfig;
+        private UpgradeAbilitiesViewConfig _statsViewConfig;
 
         private UpgrageAbilitiesService _upgrageAbilitiesService;
         private PurchaseChecker _purchaseChecker;
@@ -30,8 +30,8 @@ namespace Assets._Project.Develop.Runtime.UI.MainMenue.ShopPopup
             ICoroutinesPerformer coroutinesPerformer,
             ShopPopupView view,
             MainMenuePresentersFactory mainMenuePresentersFactory,
-            PlayerStatsUpgradeConfig playerStatsUpgradeConfig,
-            StatsViewConfig statsViewConfig,
+            PlayerAbilitiesUpgradeConfig playerStatsUpgradeConfig,
+            UpgradeAbilitiesViewConfig statsViewConfig,
             UpgrageAbilitiesService upgrageAbilitiesService,
             PurchaseChecker purchaseChecker,
             PlayerDataProvider playerDataProvider) : base(coroutinesPerformer)
@@ -81,8 +81,8 @@ namespace Assets._Project.Develop.Runtime.UI.MainMenue.ShopPopup
             for (int i = 0; i < _abilitiesViewsList.Count; i++)
             {
                 AbilityPurchaseView view = _abilitiesViewsList[i];
-                StatViewConfig viewConfig = _statsViewConfig.StatsShowDatas[i];
-                StatUpgradeCostConfig upgradeCostConfig = _playerStatsUpgradeConfig.GetStatConfig(viewConfig.Type);
+                AbilityViewConfig viewConfig = _statsViewConfig.AbilitiesShowDatas[i];
+                AbilityUpgradeCostConfig upgradeCostConfig = _playerStatsUpgradeConfig.GetAbilityConfig(viewConfig.Type);
 
                 AbilityPurchasePresenter abilityPresenter = _mainMenuePresentersFactory.CreateAbilityPurchasePresenter(view,viewConfig,upgradeCostConfig);
 

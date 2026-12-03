@@ -1,6 +1,5 @@
 ﻿using Assets._Project.Develop.Runtime.Configs.Gameplay.Abilities;
 using Assets._Project.Develop.Runtime.Meta.Features.Wallet;
-using Assets._Project.Ecs.Gameplay.Features.StatsFeature;
 using System.Collections.Generic;
 
 namespace Assets._Project.Develop.Runtime.Meta.Features
@@ -32,11 +31,11 @@ namespace Assets._Project.Develop.Runtime.Meta.Features
             if (_wallet.Enough(currencyType, price))
             {
                 _wallet.Spend(currencyType, price);
-                return true ;
+                return true;
             }
             else
             {
-                return false ;
+                return false;
             }
         }
 

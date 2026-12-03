@@ -9,6 +9,7 @@ using Assets._Project.Develop.Runtime.Utilites.CoroutinesManagment;
 using Assets._Project.Develop.Runtime.Utilities.DataManagement.DataProviders;
 using Assets._Project.Develop.Runtime.Utilities.SceneManagment;
 using Assets._Project.Ecs.Gameplay.EntitiesCore;
+using Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature;
 using Assets._Project.Ecs.Gameplay.Features.AI;
 using Assets._Project.Ecs.Gameplay.Features.InputFeature;
 using Assets._Project.Ecs.Gameplay.Features.InputFeature.RaycastFeature;
@@ -92,9 +93,18 @@ namespace Assets._Project.Ecs.Gameplay.States
             PlayerInput playerInput = _container.Resolve<PlayerInput>();
             PurchaseAbilitiesChecker purchaseChecker = _container.Resolve<PurchaseAbilitiesChecker>();
             PlayerGameplayAbilitiesFactory abilitiesFactory = _container.Resolve<PlayerGameplayAbilitiesFactory>();
+            GameplayPresentersFactory presentersFactory = _container.Resolve<GameplayPresentersFactory>();
+            AbilitiesActivatorService abilitiesActivator = _container.Resolve<AbilitiesActivatorService>();
 
             PlayerAttackState playerAttackState = new PlayerAttackState(abilitiesFactory, rayShooter, playerInput);
-            PlayerPreperationState playerPreperationState = new PlayerPreperationState(abilitiesFactory, rayShooter, playerInput,purchaseChecker,_container.Resolve<GameplayPresentersFactory>());
+
+            PlayerPreperationState playerPreperationState = new PlayerPreperationState(
+                abilitiesFactory,
+                rayShooter,
+                playerInput,
+                purchaseChecker,
+                presentersFactory,
+                abilitiesActivator);
 
             FuncCondition preperationToProcessStateCondition = new FuncCondition(() => Input.GetKeyDown(KeyCode.Space));
 

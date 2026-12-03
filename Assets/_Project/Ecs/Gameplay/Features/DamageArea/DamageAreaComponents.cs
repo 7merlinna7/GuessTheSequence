@@ -12,4 +12,9 @@ namespace Assets._Project.Ecs.Gameplay.Features.DamageArea
     {
         public ReactiveVariable<float> Value;
     }
+
+    public class ClearProcessedEntitiesEvent : IEntityComponent
+    {
+        public ReactiveEvent Value;
+    }
 }

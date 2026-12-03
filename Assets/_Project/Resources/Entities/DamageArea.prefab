@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 7205761325647749127}
   - component: {fileID: -6747255601242238305}
   - component: {fileID: 2348770201394883238}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: DamageArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -57,7 +57,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
+  m_Radius: 0.59
   m_Height: 1
   m_Direction: 0
   m_Center: {x: 0, y: 0, z: 0}

@@ -644,6 +644,54 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
 			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.Sensors.IsTouchAnotherTeam() {Value = value}); 
 		}
 
+		public Assets._Project.Ecs.Gameplay.Features.Player.IsPlayer IsPlayerC => GetComponent<Assets._Project.Ecs.Gameplay.Features.Player.IsPlayer>();
+
+		public Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> IsPlayer => IsPlayerC.Value;
+
+		public bool TryGetIsPlayer(out Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			bool result = TryGetComponent (out Assets._Project.Ecs.Gameplay.Features.Player.IsPlayer component);
+			if (result)
+				value = component.Value;
+			else
+				value = default(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>);
+			return result;
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddIsPlayer()
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.Player.IsPlayer() {Value = new Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>() });
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddIsPlayer(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.Player.IsPlayer() {Value = value}); 
+		}
+
+		public Assets._Project.Ecs.Gameplay.Features.Player.DeadAtEndOfState DeadAtEndOfStateC => GetComponent<Assets._Project.Ecs.Gameplay.Features.Player.DeadAtEndOfState>();
+
+		public Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> DeadAtEndOfState => DeadAtEndOfStateC.Value;
+
+		public bool TryGetDeadAtEndOfState(out Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			bool result = TryGetComponent (out Assets._Project.Ecs.Gameplay.Features.Player.DeadAtEndOfState component);
+			if (result)
+				value = component.Value;
+			else
+				value = default(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>);
+			return result;
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddDeadAtEndOfState()
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.Player.DeadAtEndOfState() {Value = new Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>() });
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddDeadAtEndOfState(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.Player.DeadAtEndOfState() {Value = value}); 
+		}
+
 		public Assets._Project.Ecs.Gameplay.Features.MovementFeatures.MoveDirection MoveDirectionC => GetComponent<Assets._Project.Ecs.Gameplay.Features.MovementFeatures.MoveDirection>();
 
 		public Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<UnityEngine.Vector3> MoveDirection => MoveDirectionC.Value;
@@ -1236,6 +1284,30 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
 		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddDamageDelayCurrentTime(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
 		{
 			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.DamageArea.DamageDelayCurrentTime() {Value = value}); 
+		}
+
+		public Assets._Project.Ecs.Gameplay.Features.DamageArea.ClearProcessedEntitiesEvent ClearProcessedEntitiesEventC => GetComponent<Assets._Project.Ecs.Gameplay.Features.DamageArea.ClearProcessedEntitiesEvent>();
+
+		public Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent ClearProcessedEntitiesEvent => ClearProcessedEntitiesEventC.Value;
+
+		public bool TryGetClearProcessedEntitiesEvent(out Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			bool result = TryGetComponent (out Assets._Project.Ecs.Gameplay.Features.DamageArea.ClearProcessedEntitiesEvent component);
+			if (result)
+				value = component.Value;
+			else
+				value = default(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent);
+			return result;
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddClearProcessedEntitiesEvent()
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.DamageArea.ClearProcessedEntitiesEvent() {Value = new Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent() });
+		}
+
+		public Assets._Project.Ecs.Gameplay.EntitiesCore.Entity AddClearProcessedEntitiesEvent(Assets._Project.Develop.Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			return AddComponent(new Assets._Project.Ecs.Gameplay.Features.DamageArea.ClearProcessedEntitiesEvent() {Value = value}); 
 		}
 
 		public Assets._Project.Ecs.Gameplay.Features.ContactTakeDamage.BodyContactDamage BodyContactDamageC => GetComponent<Assets._Project.Ecs.Gameplay.Features.ContactTakeDamage.BodyContactDamage>();

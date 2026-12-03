@@ -226,10 +226,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.7604973
+  m_Radius: 0.35
   m_Height: 2.5038528
   m_Direction: 1
-  m_Center: {x: 0, y: 0.9485402, z: 0.019529402}
+  m_Center: {x: 0, y: 0.9485402, z: 0}
 --- !u!1001 &7629087105842512014
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -241,17 +241,17 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: a0a5cda31a83e5a4bbaa9beada032a38,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.79
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a0a5cda31a83e5a4bbaa9beada032a38,
         type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.79
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a0a5cda31a83e5a4bbaa9beada032a38,
         type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.79
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a0a5cda31a83e5a4bbaa9beada032a38,
         type: 3}

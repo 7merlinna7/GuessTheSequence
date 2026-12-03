@@ -13,7 +13,6 @@ namespace Assets._Project.Develop.Runtime.Meta.Features
         private PlayerStatisticsService _playerStatistics;
 
         private int _resetStatisticsPrice = 200;
-        private int _bombPrice = 50;
 
         public PurchaseChecker(WalletService wallet, PlayerStatisticsService playerStatistics)
         {

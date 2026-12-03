@@ -3,7 +3,6 @@ using Assets._Project.Develop.Runtime.Infrastructure.DI;
 using Assets._Project.Develop.Runtime.Utilities;
 using Assets._Project.Develop.Runtime.Utilities.Reactive;
 using Assets._Project.Ecs.Gameplay.EntitiesCore.Mono;
-using Assets._Project.Ecs.Gameplay.Features.AbilitiesFeature.Abilities;
 using Assets._Project.Ecs.Gameplay.Features.AplyDamage;
 using Assets._Project.Ecs.Gameplay.Features.Attack;
 using Assets._Project.Ecs.Gameplay.Features.Attack.RangeAttack.Shoot;
@@ -14,11 +13,8 @@ using Assets._Project.Ecs.Gameplay.Features.LifeCycle;
 using Assets._Project.Ecs.Gameplay.Features.MovementFeatures;
 using Assets._Project.Ecs.Gameplay.Features.Sensors;
 using Assets._Project.Ecs.Gameplay.Features.SpawnFeature;
-using Assets._Project.Ecs.Gameplay.Features.StatsFeature;
 using Assets._Project.Ecs.Gameplay.Features.TeamsFeature;
-using Assets._Project.Ecs.Gameplay.Features.TowerFeature;
 using Assets._Project.Ecs.Utilities.Conditions;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Assets._Project.Ecs.Gameplay.EntitiesCore
@@ -38,50 +34,15 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
             _collidersRegistryService = _container.Resolve<CollidersRegistryService>();
         }
 
-        public Entity CreatePlayer(TowerHolderService towerHolder)
+        public Entity CreatePlayer()
         {
             Entity entity = new Entity();
 
-            Dictionary<AbilityTypes, float> baseStats = new()
-            {
-                {AbilityTypes.Damage, 50},
-            };
-            Dictionary<AbilityTypes, float> modifiedStatsStats = new(baseStats);
-
-            StatsEffectsList statsEffectsList = new StatsEffectsList();
-            statsEffectsList.Add(new StatsEffect(AbilityTypes.Damage, stat => stat * (1.0f + 0.2f)));
-
             entity
+                .AddIsPlayer(new ReactiveVariable<bool>(true))
                 .AddTeam(new ReactiveVariable<Teams>(Teams.Player))
-                //IncreeseDamageAbility
                 .AddExplotionDamage(new ReactiveVariable<float>(50))
-                .AddStatEffects(statsEffectsList)
-                .AddBaseStats(baseStats)
-                .AddModifiedStats(modifiedStatsStats)
-                .AddAbilities()
-                .AddSystem(new AbilityOnAddActivatorSystem())
-                .AddSystem(new DamageStatSynchronizerSystem())
-                .AddSystem(new StatsEffectsApplierSystem())
-
-
-                //regenerationAbility
-                .AddCurrentTarget(new ReactiveVariable<Entity>(towerHolder.Tower))
-                .AddTargetRegenerationInitialTime(new ReactiveVariable<float>(1))
-                .AddTargetRegenerationCurrentTime()
-                .AddTargetRegenerationСoefficient(new ReactiveVariable<float>(0.05f))
-                .AddTargetRegenerationIsActive()
-                .AddSystem(new TargetRegenerationSystem())
-
-                //DealDamageToEnemiesAbility
-                .AddDamageToEnemies(new ReactiveVariable<float>(10))
-                .AddDealDamageToEnemiesIsActive(new ReactiveVariable<bool>(true))
-                .AddResetAbilityEvent()
-                .AddEnemiesCountToDamage(new ReactiveVariable<int>(2))
-                .AddSystem(new DealDamageToEnemiesSystem(_entitiesLifeContext))
-
-                ;
-
-            _entitiesLifeContext.Add(entity);
+                .AddExplotionRadius(new ReactiveVariable<float>(3));
 
             return entity;
         }
@@ -100,7 +61,9 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
                 .AddContactEntitiesBuffer(new Buffer<Entity>(64))
                 .AddBodyContactDamage(new ReactiveVariable<float>(damage))
                 .AddDamageDelayInitialTime(new ReactiveVariable<float>(0.5f))
-                .AddDamageDelayCurrentTime();
+                .AddDamageDelayCurrentTime()
+                .AddClearProcessedEntitiesEvent()
+                .AddDeadAtEndOfState(new ReactiveVariable<bool>(true));
 
             ICompositeCondition mustSelfRealese = new CompositeCondition()
                 .Add(new FuncCondition(() => entity.IsDead.Value));
@@ -108,13 +71,11 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
             entity
                 .AddMustSelfRelease(mustSelfRealese);
 
-            DealDamageOnContactSystem dealDamageOnContactSystem = new DealDamageOnContactSystem();
-
             entity
                 .AddSystem(new BodyContactsDetectingSystem())
                 .AddSystem(new BodyContactsEntitiesFilterSystem(_collidersRegistryService))
-                .AddSystem(dealDamageOnContactSystem) //сделать сброс списка через ивент
-                .AddSystem(new BodyContactsResetTimerSystem(dealDamageOnContactSystem))
+                .AddSystem(new DealDamageOnContactSystem()) 
+                .AddSystem(new BodyContactsResetTimerSystem())
                 .AddSystem(new SelfReleaseSystem(_entitiesLifeContext));
 
             _entitiesLifeContext.Add(entity);
@@ -129,7 +90,6 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
             _monoEntitiesFactory.Create(entity, position, "Entities/Projectile");
 
             entity
-                //компоненты полей
                 .AddTeam(new ReactiveVariable<Teams>(team))
                 //move
                 .AddMoveDirection(new ReactiveVariable<Vector3>(direction))
@@ -149,7 +109,6 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
                 .AddIsTouchAnotherTeam()
                 ;
 
-            //компоненты условий
             ICompositeCondition canMove = new CompositeCondition()
                 .Add(new FuncCondition(() => entity.IsDead.Value == false));
 
@@ -170,7 +129,6 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
                 .AddMustDie(mustDie)
                 .AddMustSelfRelease(mustSelfRealese);
 
-            //компоненты систем
             entity
                 .AddSystem(new RigidbodyMovementSystem())
                 .AddSystem(new RigidbodyRotationSystem())
@@ -197,7 +155,6 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
 
             entity
                 .AddIsDead()
-
                 .AddIsExplode()
                 .AddExplodeEvent()
                 .AddExploded()
@@ -219,8 +176,7 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
                 .AddSystem(new BombTriggerSystem(_collidersRegistryService))
                 .AddSystem(new ExplodeCreatorSystem(this))
                 .AddSystem(new OnExplodeDeathSystem())
-                .AddSystem(new SelfReleaseSystem(_entitiesLifeContext))
-                ;
+                .AddSystem(new SelfReleaseSystem(_entitiesLifeContext));
 
             _entitiesLifeContext.Add(entity);
 
@@ -240,12 +196,10 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
                 .AddTeam(new ReactiveVariable<Teams>(team))
                 .AddExplodeRequest()
                 .AddDealExplotionDamageEvent()
-
                 .AddContactsDetectingMask(Layers.CharactersMask | Layers.TowersMask)
                 .AddContactCollidersBuffer(new Buffer<Collider>(64))
                 .AddContactEntitiesBuffer(new Buffer<Entity>(64));
 
-            //systems
             entity
                 .AddSystem(new ExplotionContactsDetectingSystem(_entitiesLifeContext))
                 .AddSystem(new ExplotionContactsEntitiesFilterSystem(_collidersRegistryService))
@@ -263,7 +217,6 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
             _monoEntitiesFactory.Create(entity, position, "Entities/Tower");
 
             entity
-                //компоненты полей
                 .AddIsTower(new ReactiveVariable<bool>(true))
                 // health
                 .AddMaxHealth(new ReactiveVariable<float>(health))
@@ -278,7 +231,6 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
                 .AddTakeDamageEvent()
                 .AddTeam(new ReactiveVariable<Teams>(Teams.Player));
 
-            //компоненты условий
             ICompositeCondition mustDie = new CompositeCondition()
                 .Add(new FuncCondition(() => entity.CurrentHealth.Value <= 0));
 
@@ -289,7 +241,6 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
                 .AddMustDie(mustDie)
                 .AddCanApplayDamage(canApplyDamage);
 
-            //компоненты систем
             entity
                 .AddSystem(new ApplyDamageSystem())
                 .AddSystem(new DeathSystem())
@@ -307,7 +258,6 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
             _monoEntitiesFactory.Create(entity, position, "Entities/RangeStayingEntity");
 
             entity
-                //компоненты полей
                 //spawn
                 .AddSpawnInitialTime(new ReactiveVariable<float>(0))
                 .AddSpawnCurrentTime()
@@ -329,7 +279,6 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
                 //target
                 .AddTeam(new ReactiveVariable<Teams>(team))
                 .AddCurrentTarget()
-                //--------------------------------------------------------------------------------------
                 //attack
                 //stats
                 .AddInstantAttackDamage(new ReactiveVariable<float>(20))       //урон атаки
@@ -347,10 +296,8 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
                 .AddAttackProcessCurrentTime()
 
                 .AddAttackCooldownInitialTime(new ReactiveVariable<float>(1)) //перезарядка атаки
-                .AddAttackCooldownCurrentTime()
-                ;
+                .AddAttackCooldownCurrentTime();
 
-            //компоненты условий
 
             ICompositeCondition canRotate = new CompositeCondition()
                 .Add(new FuncCondition(() => entity.IsDead.Value == false))
@@ -410,7 +357,6 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
             _monoEntitiesFactory.Create(entity, position, config.PrefabPath);
 
             entity
-                //компоненты полей
                 //spawn
                 .AddSpawnInitialTime(new ReactiveVariable<float>(config.SpawnProcessTime))
                 .AddSpawnCurrentTime()
@@ -436,7 +382,6 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
                 //target
                 .AddTeam(new ReactiveVariable<Teams>(Teams.Enemies))
                 .AddCurrentTarget()
-                //--------------------------------------------------------------------------------------
                 //attack
                 //stats
                 .AddInstantAttackDamage(new ReactiveVariable<float>(config.InstantAttackDamage)) //урон атаки
@@ -458,7 +403,6 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
                 .AddAttackCooldownCurrentTime()
                 ;
 
-            //компоненты условий
             ICompositeCondition canMove = new CompositeCondition()
                 .Add(new FuncCondition(() => entity.IsDead.Value == false))
                 .Add(new FuncCondition(() => entity.InSpawnProcess.Value == false));
@@ -520,7 +464,6 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
             _monoEntitiesFactory.Create(entity, position,config.PrefabPath);
 
             entity
-                //компоненты полей
                 .AddIsExplode()
                 .AddExplodeEvent()
                 .AddExploded()
@@ -543,17 +486,13 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
                 //takeDamage
                 .AddTakeDamageRequest()
                 .AddTakeDamageEvent()
-
                 .AddTeam(new ReactiveVariable<Teams>(Teams.Enemies))
                 .AddCurrentTarget()
                 //spawn
                 .AddSpawnInitialTime(new ReactiveVariable<float>(config.SpawnProcessTime))
                 .AddSpawnCurrentTime()
-                .AddInSpawnProcess()
-                ;
-            ;
+                .AddInSpawnProcess();
 
-            //компоненты условий
             ICompositeCondition canMove = new CompositeCondition()
                 .Add(new FuncCondition(() => entity.IsDead.Value == false))
                 .Add(new FuncCondition(() => entity.InSpawnProcess.Value == false));
@@ -586,7 +525,6 @@ namespace Assets._Project.Ecs.Gameplay.EntitiesCore
                 .AddCanApplayDamage(canApplyDamage)
                 .AddCanExplode(canExplode);
 
-            //компоненты систем
             entity
                 .AddSystem(new SpawnProcessTimerSystem())
                 .AddSystem(new RigidbodyMovementSystem())

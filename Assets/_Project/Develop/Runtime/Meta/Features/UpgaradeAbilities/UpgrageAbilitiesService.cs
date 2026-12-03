@@ -29,52 +29,52 @@ namespace Assets._Project.Develop.Runtime.Meta.Features.UpgaradeAbilities
         public IReadonlyVariable<int> GetAbilityLevelFor(AbilityTypes abilityType)
             => _abilityLevels[abilityType];
 
-        private PlayerStatsUpgradeConfig PlayerStatsByLevelConfig => _configProviderService.GetConfig<PlayerStatsUpgradeConfig>();
+        private PlayerAbilitiesUpgradeConfig PlayerAbilitiesByLevelConfig => _configProviderService.GetConfig<PlayerAbilitiesUpgradeConfig>();
 
-        public float GetCurrentStatValueFor(AbilityTypes ability)
+        public float GetCurrentAbilityValueFor(AbilityTypes ability)
         {
-            return PlayerStatsByLevelConfig.GetStatConfig(ability).StatValues[_abilityLevels[ability].Value-1];
+            return PlayerAbilitiesByLevelConfig.GetAbilityConfig(ability).AbilityStatValues[_abilityLevels[ability].Value-1];
         }
 
         public CurrencyTypes GetUpgradeCostTypeFor(AbilityTypes type)
         {
-            return PlayerStatsByLevelConfig.GetStatConfig(type).CostType;
+            return PlayerAbilitiesByLevelConfig.GetAbilityConfig(type).CostType;
         }
 
-        public bool TryGetStatValueForNextLevel(AbilityTypes ability, out float statValue)
+        public bool TryGetAbilityValueForNextLevel(AbilityTypes ability, out float abilityValue)
         {
-            StatUpgradeCostConfig statData = PlayerStatsByLevelConfig.GetStatConfig(ability);
+            AbilityUpgradeCostConfig abilityData = PlayerAbilitiesByLevelConfig.GetAbilityConfig(ability);
 
-            if(statData.StatValues.Count<= _abilityLevels[ability].Value)
+            if(abilityData.AbilityStatValues.Count<= _abilityLevels[ability].Value)
             {
-                statValue = 0;
+                abilityValue = 0;
                 return false;
             }
-            statValue = statData.StatValues[_abilityLevels[ability].Value];
+            abilityValue = abilityData.AbilityStatValues[_abilityLevels[ability].Value];
             return true;
         }
 
         public bool TryGetUpgradeCostFor(AbilityTypes ability, out CurrencyTypes currency,out int cost)
         {
-            StatUpgradeCostConfig statData = PlayerStatsByLevelConfig.GetStatConfig(ability);
+            AbilityUpgradeCostConfig abilityData = PlayerAbilitiesByLevelConfig.GetAbilityConfig(ability);
 
-            if(statData.UpgradeToNextLevelCost.Count <= _abilityLevels[ability].Value)
+            if(abilityData.UpgradeToNextLevelCost.Count <= _abilityLevels[ability].Value)
             {
                 currency = default(CurrencyTypes);
                 cost = 0;
                 return false;
             }
 
-            currency = statData.CostType;
-            cost = statData.UpgradeToNextLevelCost[_abilityLevels[ability].Value];
+            currency = abilityData.CostType;
+            cost = abilityData.UpgradeToNextLevelCost[_abilityLevels[ability].Value];
             return true;
         }
 
         public bool TryUpgradeAbility(AbilityTypes ability)
         {
-            StatUpgradeCostConfig statData = PlayerStatsByLevelConfig.GetStatConfig(ability);
+            AbilityUpgradeCostConfig abilityData = PlayerAbilitiesByLevelConfig.GetAbilityConfig(ability);
 
-            if(statData.StatValues.Count <= _abilityLevels[ability].Value)
+            if(abilityData.AbilityStatValues.Count <= _abilityLevels[ability].Value)
                 return false;
 
             _abilityLevels[ability].Value += 1;
